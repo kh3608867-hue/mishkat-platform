@@ -1,199 +1,121 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>منصة مشكاة التعليمية</title>
-  <link href="https://googleapis.com" rel="stylesheet">
-  <style>
-    :root {
-      --primary: #0f766e;
-      --primary-dark: #115e59;
-      --secondary: #f59e0b;
-      --bg: #f8fafc;
-      --card: #ffffff;
-      --text: #1e293b;
-      --muted: #64748b;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
-    body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
-    
-    /* الهيدر */
-    header {
-      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
-      color: white;
-      padding: 25px 20px;
-      text-align: center;
-      border-bottom-left-radius: 25px;
-      border-bottom-right-radius: 25px;
-      box-shadow: 0 4px 15px rgba(15, 118, 110, 0.2);
-    }
-    header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 5px; }
-    header p { font-size: 0.95rem; opacity: 0.9; }
-
-    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
-
-    /* تبويبات المراحل الدراسية */
-    .stages {
-      display: flex;
-      gap: 10px;
-      justify-content: center;
-      margin-bottom: 20px;
-      flex-wrap: wrap;
-    }
-    .stage-btn {
-      background: var(--card);
-      border: 2px solid #e2e8f0;
-      padding: 10px 20px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      color: var(--text);
-      cursor: pointer;
-      transition: 0.2s;
-      flex: 1;
-      min-width: 100px;
-      text-align: center;
-    }
-    .stage-btn.active {
-      background: var(--primary);
-      color: white;
-      border-color: var(--primary);
-    }
-
-    /* شبكة الصفوف */
-    .grades-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-      gap: 12px;
-      margin-bottom: 25px;
-    }
-    .grade-card {
-      background: var(--card);
-      padding: 18px 12px;
-      border-radius: 15px;
-      text-align: center;
-      font-weight: 700;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
-      border: 1px solid #e2e8f0;
-      cursor: pointer;
-      transition: 0.2s;
-    }
-    .grade-card:hover, .grade-card.selected {
-      border-color: var(--secondary);
-      background: #fffbeb;
-      transform: translateY(-2px);
-    }
-
-    /* الأقسام (كتب، ملازم، محاضرات...) */
-    .sections-box {
-      display: none;
-      background: var(--card);
-      padding: 20px;
-      border-radius: 18px;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
-      animation: fadeIn 0.3s ease;
-    }
-    .sections-box.show { display: block; }
-    .sections-title {
-      font-size: 1.2rem;
-      font-weight: 800;
-      color: var(--primary);
-      margin-bottom: 15px;
-      border-bottom: 2px solid #f1f5f9;
-      padding-bottom: 8px;
-    }
-    .sections-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
-      gap: 12px;
-    }
-    .sec-item {
-      background: #f1f5f9;
-      padding: 15px;
-      border-radius: 12px;
-      text-align: center;
-      font-weight: 700;
-      color: var(--text);
-      text-decoration: none;
-      transition: 0.2s;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .sec-item:hover { background: var(--primary); color: white; }
-    .sec-icon { font-size: 1.6rem; }
-
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>منصة مشكاة التعليمية</title>
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+:root{--primary:#0f6e56;--primary-dark:#094d3c;--primary-light:#e6f4f0;--bg:#f4f7f6;--card-bg:#ffffff;--text:#1e293b;--text-muted:#64748b;--border:#e2e8f0;--shadow:0 4px 15px rgba(0,0,0,0.05)}
+[data-theme="dark"]{--bg:#0f172a;--card-bg:#1e293b;--text:#f8fafc;--text-muted:#94a3b8;--border:#334155;--primary-light:#13382f;--shadow:0 4px 15px rgba(0,0,0,0.3)}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Tajawal',sans-serif;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);padding-bottom:85px;transition:.3s}
+header{background:linear-gradient(135deg,var(--primary),var(--primary-dark));color:#fff;padding:20px 20px 30px;border-bottom-left-radius:28px;border-bottom-right-radius:28px;box-shadow:var(--shadow)}
+.top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:15px}
+.logo{font-size:1.4rem;font-weight:800;display:flex;align-items:center;gap:8px}
+.header-actions{display:flex;gap:10px}
+.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:38px;height:38px;border-radius:12px;font-size:1.1rem;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.hero-text h1{font-size:1.5rem;margin-bottom:5px}
+.hero-text p{font-size:.9rem;opacity:.9;margin-bottom:18px}
+.search-box{position:relative;width:100%}
+.search-box input{width:100%;padding:13px 45px 13px 15px;border-radius:15px;border:none;background:var(--card-bg);color:var(--text);font-size:.95rem;box-shadow:0 4px 12px rgba(0,0,0,.1);outline:none}
+.search-box span{position:absolute;right:15px;top:50%;transform:translateY(-50%);font-size:1.1rem;color:var(--text-muted)}
+.container{padding:20px;max-width:600px;margin:0 auto}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:20px;background:var(--card-bg);padding:6px;border-radius:16px;box-shadow:var(--shadow)}
+.tab-btn{padding:10px 5px;border:none;background:transparent;color:var(--text-muted);font-weight:700;font-size:.95rem;border-radius:12px;cursor:pointer}
+.tab-btn.active{background:var(--primary);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.card{background:var(--card-bg);border:1px solid var(--border);border-radius:18px;padding:18px 15px;text-align:center;box-shadow:var(--shadow);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:10px}
+.card:active{transform:scale(.96)}
+.card-icon{width:48px;height:48px;background:var(--primary-light);color:var(--primary);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.card-title{font-weight:700;font-size:1rem}
+.card-sub{font-size:.8rem;color:var(--text-muted)}
+.sub-header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+.back-btn{background:var(--card-bg);border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:12px;font-weight:700;cursor:pointer}
+.resource-item{background:var(--card-bg);border:1px solid var(--border);border-radius:16px;padding:15px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;box-shadow:var(--shadow)}
+.res-info{display:flex;align-items:center;gap:12px}
+.res-actions{display:flex;gap:8px}
+.btn-small{padding:7px 12px;border-radius:10px;border:none;font-weight:700;font-size:.85rem;cursor:pointer}
+.btn-open{background:var(--primary);color:#fff}
+.btn-save{background:var(--primary-light);color:var(--primary)}
+.btn-save.saved{background:#f59e0b;color:#fff}
+.bottom-nav{position:fixed;bottom:0;left:0;right:0;background:var(--card-bg);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;z-index:100}
+.nav-item{background:none;border:none;color:var(--text-muted);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;font-weight:700;cursor:pointer}
+.nav-item.active{color:var(--primary)}
+.nav-item span{font-size:1.3rem}
+.hidden{display:none!important}
+#toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#1e293b;color:#fff;padding:10px 20px;border-radius:25px;font-size:.9rem;opacity:0;transition:.3s;pointer-events:none;z-index:200}
+</style>
 </head>
 <body>
-
-  <header>
-    <h1>💡 منصة مشكاة التعليمية</h1>
-    <p>بوابتك الشاملة للكتب، الملازم، الملخصات، والمحاضرات بدون إنترنت</p>
-  </header>
-
-  <div class="container">
-    <!-- اختيار المرحلة -->
-    <div class="stages">
-      <button class="stage-btn active" onclick="selectStage('primary', this)">الابتدائية</button>
-      <button class="stage-btn" onclick="selectStage('middle', this)">المتوسطة</button>
-      <button class="stage-btn" onclick="selectStage('prep', this)">الإعدادية</button>
-    </div>
-
-    <!-- قائمة الصفوف -->
-    <div id="gradesContainer" class="grades-grid"></div>
-
-    <!-- الأقسام الخاصة بالصف المختار -->
-    <div id="sectionsBox" class="sections-box">
-      <div id="selectedGradeTitle" class="sections-title">اختر القسم</div>
-      <div class="sections-grid">
-        <a href="#books" class="sec-item"><span class="sec-icon">📚</span>الكتب المنهجية</a>
-        <a href="#guides" class="sec-item"><span class="sec-icon">📝</span>الملازم الدراسية</a>
-        <a href="#summaries" class="sec-item"><span class="sec-icon">📑</span>الملخصات</a>
-        <a href="#solutions" class="sec-item"><span class="sec-icon">✅</span>حلول الأسئلة</a>
-        <a href="#lectures" class="sec-item"><span class="sec-icon">🎥</span>المحاضرات المرئية</a>
-        <a href="#offline" class="sec-item"><span class="sec-icon">📥</span>المكتبة المحفوظة</a>
-      </div>
-    </div>
-  </div>
-
-  <script>
-    const data = {
-      primary: ['الأول الابتدائي', 'الثاني الابتدائي', 'الثالث الابتدائي', 'الرابع الابتدائي', 'الخامس الابتدائي', 'السادس الابتدائي'],
-      middle: ['الأول المتوسط', 'الثاني المتوسط', 'الثالث المتوسط'],
-      prep: ['الرابع العلمي', 'الرابع الأدبي', 'الخامس العلمي', 'الخامس الأدبي', 'السادس العلمي', 'السادس الأدبي']
-    };
-
-    function selectStage(stage, btn) {
-      document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      document.getElementById('sectionsBox').classList.remove('show');
-      renderGrades(stage);
-    }
-
-    function renderGrades(stage) {
-      const container = document.getElementById('gradesContainer');
-      container.innerHTML = '';
-      data[stage].forEach(grade => {
-        const div = document.createElement('div');
-        div.className = 'grade-card';
-        div.textContent = grade;
-        div.onclick = () => {
-          document.querySelectorAll('.grade-card').forEach(c => c.classList.remove('selected'));
-          div.classList.add('selected');
-          document.getElementById('selectedGradeTitle').textContent = 'أقسام ' + grade;
-          document.getElementById('sectionsBox').classList.add('show');
-        };
-        container.appendChild(div);
-      });
-    }
-
-    // تشغيل المرحلة الابتدائية افتراضياً
-    renderGrades('primary');
-  </script>
-
+<header>
+<div class="top-bar">
+<div class="logo">💡 منصة مشكاة</div>
+<div class="header-actions">
+<button class="icon-btn" onclick="toggleTheme()">🌙</button>
+<button class="icon-btn" onclick="sharePlatform()">🔗</button>
+</div>
+</div>
+<div class="hero-text">
+<h1>أهلاً بك يا بطل 👋</h1>
+<p>بوابتك الشاملة للكتب، الملازم، والملخصات بدون إنترنت</p>
+</div>
+<div class="search-box">
+<span>🔍</span>
+<input type="text" id="searchInput" placeholder="ابحث عن صف (مثلاً: السادس، الثالث)..." onkeyup="handleSearch()">
+</div>
+</header>
+<div id="homeView" class="container">
+<div class="tabs">
+<button class="tab-btn active" onclick="selectStage('primary',this)">الابتدائية</button>
+<button class="tab-btn" onclick="selectStage('middle',this)">المتوسطة</button>
+<button class="tab-btn" onclick="selectStage('high',this)">الإعدادية</button>
+</div>
+<div id="gradesGrid" class="grid"></div>
+</div>
+<div id="subjectsView" class="container hidden">
+<div class="sub-header">
+<button class="back-btn" onclick="goHome()">➡️ رجوع</button>
+<h2 id="selectedGradeTitle" style="font-size:1.2rem"></h2>
+</div>
+<div id="subjectsGrid" class="grid"></div>
+</div>
+<div id="resourcesView" class="container hidden">
+<div class="sub-header">
+<button class="back-btn" onclick="backToSubjects()">➡️ رجوع</button>
+<h2 id="selectedSubjectTitle" style="font-size:1.1rem"></h2>
+</div>
+<div id="resourcesList"></div>
+</div>
+<div id="savedView" class="container hidden">
+<h2 style="font-size:1.2rem;margin-bottom:15px">🎒 حقيبتي (المحفوظات)</h2>
+<div id="savedList"></div>
+</div>
+<nav class="bottom-nav">
+<button id="navHome" class="nav-item active" onclick="switchTab('home')"><span>🏠</span>الرئيسية</button>
+<button id="navSaved" class="nav-item" onclick="switchTab('saved')"><span>🎒</span>حقيبتي</button>
+<button class="nav-item" onclick="sharePlatform()"><span>📤</span>مشاركة</button>
+</nav>
+<div id="toast"></div>
+<script>
+const data={primary:[{name:'الأول الابتدائي',icon:'1️⃣',subjects:['القراءة','الرياضيات','العلوم','الإسلامية']},{name:'الثاني الابتدائي',icon:'2️⃣',subjects:['القراءة','الرياضيات','العلوم','الإسلامية']},{name:'الثالث الابتدائي',icon:'3️⃣',subjects:['القراءة','الرياضيات','العلوم','الإنكليزية']},{name:'الرابع الابتدائي',icon:'4️⃣',subjects:['اللغة العربية','الرياضيات','العلوم','الاجتماعيات','الإنكليزية']},{name:'الخامس الابتدائي',icon:'5️⃣',subjects:['اللغة العربية','الرياضيات','العلوم','الاجتماعيات','الإنكليزية']},{name:'السادس الابتدائي',icon:'🎓',subjects:['اللغة العربية','الرياضيات','العلوم','الاجتماعيات','الإنكليزية','الإسلامية']}],middle:[{name:'الأول المتوسط',icon:'📘',subjects:['اللغة العربية','الرياضيات','الإنكليزية','العلوم','الاجتماعيات','الحاسوب']},{name:'الثاني المتوسط',icon:'📗',subjects:['اللغة العربية','الرياضيات','الإنكليزية','العلوم','الاجتماعيات','الحاسوب']},{name:'الثالث المتوسط',icon:'🏆',subjects:['اللغة العربية','الرياضيات','الإنكليزية','الفيزياء','الكيمياء','الأحياء','الاجتماعيات']}],high:[{name:'الرابع الإعدادي',icon:'🔬',subjects:['اللغة العربية','الرياضيات','الإنكليزية','الفيزياء','الكيمياء','الأحياء']},{name:'الخامس الإعدادي',icon:'⚗️',subjects:['اللغة العربية','الرياضيات','الإنكليزية','الفيزياء','الكيمياء','الأحياء']},{name:'السادس الإعدادي',icon:'👑',subjects:['اللغة العربية','الرياضيات','الإنكليزية','الفيزياء','الكيمياء','الأحياء','الإسلامية']}]};
+const customLinks={};
+let currentStage='primary',currentGrade=null,savedItems=JSON.parse(localStorage.getItem('mishkat_saved'))||[];
+function renderGrades(s,f=''){const g=document.getElementById('gradesGrid');g.innerHTML='';data[s].forEach(x=>{if(x.name.includes(f))g.innerHTML+=`<div class="card" onclick="openGrade('${s}','${x.name}')"><div class="card-icon">${x.icon}</div><div class="card-title">${x.name}</div><div class="card-sub">${x.subjects.length} مواد دراسية</div></div>`})}
+function selectStage(s,b){currentStage=s;document.querySelectorAll('.tab-btn').forEach(x=>x.classList.remove('active'));b.classList.add('active');renderGrades(s,document.getElementById('searchInput').value)}
+function handleSearch(){switchTab('home');renderGrades(currentStage,document.getElementById('searchInput').value)}
+function openGrade(s,n){currentGrade=data[s].find(g=>g.name===n);document.getElementById('homeView').classList.add('hidden');document.getElementById('subjectsView').classList.remove('hidden');document.getElementById('selectedGradeTitle').innerText=n;const g=document.getElementById('subjectsGrid');g.innerHTML='';currentGrade.subjects.forEach(sub=>{g.innerHTML+=`<div class="card" onclick="openSubject('${sub}')"><div class="card-icon">📚</div><div class="card-title">${sub}</div><div class="card-sub">كتب • ملازم • مرشحات</div></div>`})}
+function openSubject(sub){document.getElementById('subjectsView').classList.add('hidden');document.getElementById('resourcesView').classList.remove('hidden');document.getElementById('selectedSubjectTitle').innerText=`${sub} - ${currentGrade.name}`;const res=[{id:`${currentGrade.name}-${sub}-book`,title:'الكتاب المنهجي الرسمي',type:'PDF • كتاب الوزارة',icon:'📖'},{id:`${currentGrade.name}-${sub}-malzama`,title:'الملزمة الذهبية الشاملة',type:'PDF • شرح وحلول',icon:'📝'},{id:`${currentGrade.name}-${sub}-summary`,title:'ملخص ومرشحات الامتحان',type:'PDF • مراجعة مركزة',icon:'⚡'},{id:`${currentGrade.name}-${sub}-videos`,title:'محاضرات الشرح المصورة',type:'فيديو • شروحات يوتيوب',icon:'🎬'}];const l=document.getElementById('resourcesList');l.innerHTML='';res.forEach(r=>{const isS=savedItems.some(i=>i.id===r.id),lk=customLinks[r.id],act=lk?`window.open('${lk}','_blank')`:`showToast('سيتم رفع هذا الملف قريباً ⏳')`;l.innerHTML+=`<div class="resource-item"><div class="res-info"><span style="font-size:1.6rem">${r.icon}</span><div><div style="font-weight:700;font-size:.95rem">${r.title}</div><div style="font-size:.8rem;color:var(--text-muted)">${r.type}</div></div></div><div class="res-actions"><button class="btn-small btn-save ${isS?'saved':''}" onclick="toggleSave('${r.id}','${r.title} (${sub})','${currentGrade.name}',this)">${isS?'محفوظ ✓':'حفظ 📥'}</button><button class="btn-small btn-open" onclick="${act}">فتح</button></div></div>`})}
+function toggleSave(id,t,g,b){const i=savedItems.findIndex(x=>x.id===id);if(i>-1){savedItems.splice(i,1);b.classList.remove('saved');b.innerText='حفظ 📥';showToast('تمت الإزالة من حقيبتك')}else{savedItems.push({id,title:t,grade:g});b.classList.add('saved');b.innerText='محفوظ ✓';showToast('تم الحفظ في حقيبتك ✓')}localStorage.setItem('mishkat_saved',JSON.stringify(savedItems))}
+function renderSaved(){const l=document.getElementById('savedList');if(!savedItems.length){l.innerHTML='حقيبتك فارغة حالياً 🎒';return}l.innerHTML='';savedItems.forEach((x,i)=>{l.innerHTML+=`<div class="resource-item"><div><div style="font-weight:700">${x.title}</div><div style="font-size:.8rem;color:var(--text-muted)">${x.grade}</div></div><button class="btn-small" style="background:#ef4444;color:#fff" onclick="removeSaved(${i})">حذف</button></div>`})}
+function removeSaved(i){savedItems.splice(i,1);localStorage.setItem('mishkat_saved',JSON.stringify(savedItems));renderSaved()}
+function switchTab(t){['homeView','subjectsView','resourcesView','savedView'].forEach(x=>document.getElementById(x).classList.add('hidden'));['navHome','navSaved'].forEach(x=>document.getElementById(x).classList.remove('active'));if(t==='home'){document.getElementById('homeView').classList.remove('hidden');document.getElementById('navHome').classList.add('active')}else{document.getElementById('savedView').classList.remove('hidden');document.getElementById('navSaved').classList.add('active');renderSaved()}}
+function goHome(){switchTab('home')}
+function backToSubjects(){document.getElementById('resourcesView').classList.add('hidden');document.getElementById('subjectsView').classList.remove('hidden')}
+function toggleTheme(){document.body.getAttribute('data-theme')==='dark'?document.body.removeAttribute('data-theme'):document.body.setAttribute('data-theme','dark')}
+function sharePlatform(){navigator.share?navigator.share({title:'منصة مشكاة التعليمية',text:'حمّل الكتب والملازم مجاناً:',url:window.location.href}):(navigator.clipboard.writeText(window.location.href),showToast('تم نسخ رابط المنصة 🔗'))}
+function showToast(m){const t=document.getElementById('toast');t.innerText=m;t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2500)}
+renderGrades('primary');
+</script>
 </body>
 </html>
