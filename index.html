@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>منصة مشكاة التعليمية</title>
+  <link href="https://googleapis.com" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --secondary: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+    body { background-color: var(--bg); color: var(--text); padding-bottom: 40px; }
+    
+    /* الهيدر */
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      padding: 25px 20px;
+      text-align: center;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      box-shadow: 0 4px 15px rgba(15, 118, 110, 0.2);
+    }
+    header h1 { font-size: 1.8rem; font-weight: 800; margin-bottom: 5px; }
+    header p { font-size: 0.95rem; opacity: 0.9; }
+
+    .container { max-width: 900px; margin: 20px auto; padding: 0 15px; }
+
+    /* تبويبات المراحل الدراسية */
+    .stages {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+    .stage-btn {
+      background: var(--card);
+      border: 2px solid #e2e8f0;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--text);
+      cursor: pointer;
+      transition: 0.2s;
+      flex: 1;
+      min-width: 100px;
+      text-align: center;
+    }
+    .stage-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    /* شبكة الصفوف */
+    .grades-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 12px;
+      margin-bottom: 25px;
+    }
+    .grade-card {
+      background: var(--card);
+      padding: 18px 12px;
+      border-radius: 15px;
+      text-align: center;
+      font-weight: 700;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid #e2e8f0;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+    .grade-card:hover, .grade-card.selected {
+      border-color: var(--secondary);
+      background: #fffbeb;
+      transform: translateY(-2px);
+    }
+
+    /* الأقسام (كتب، ملازم، محاضرات...) */
+    .sections-box {
+      display: none;
+      background: var(--card);
+      padding: 20px;
+      border-radius: 18px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+      animation: fadeIn 0.3s ease;
+    }
+    .sections-box.show { display: block; }
+    .sections-title {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-bottom: 15px;
+      border-bottom: 2px solid #f1f5f9;
+      padding-bottom: 8px;
+    }
+    .sections-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+    }
+    .sec-item {
+      background: #f1f5f9;
+      padding: 15px;
+      border-radius: 12px;
+      text-align: center;
+      font-weight: 700;
+      color: var(--text);
+      text-decoration: none;
+      transition: 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .sec-item:hover { background: var(--primary); color: white; }
+    .sec-icon { font-size: 1.6rem; }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>💡 منصة مشكاة التعليمية</h1>
+    <p>بوابتك الشاملة للكتب، الملازم، الملخصات، والمحاضرات بدون إنترنت</p>
+  </header>
+
+  <div class="container">
+    <!-- اختيار المرحلة -->
+    <div class="stages">
+      <button class="stage-btn active" onclick="selectStage('primary', this)">الابتدائية</button>
+      <button class="stage-btn" onclick="selectStage('middle', this)">المتوسطة</button>
+      <button class="stage-btn" onclick="selectStage('prep', this)">الإعدادية</button>
+    </div>
+
+    <!-- قائمة الصفوف -->
+    <div id="gradesContainer" class="grades-grid"></div>
+
+    <!-- الأقسام الخاصة بالصف المختار -->
+    <div id="sectionsBox" class="sections-box">
+      <div id="selectedGradeTitle" class="sections-title">اختر القسم</div>
+      <div class="sections-grid">
+        <a href="#books" class="sec-item"><span class="sec-icon">📚</span>الكتب المنهجية</a>
+        <a href="#guides" class="sec-item"><span class="sec-icon">📝</span>الملازم الدراسية</a>
+        <a href="#summaries" class="sec-item"><span class="sec-icon">📑</span>الملخصات</a>
+        <a href="#solutions" class="sec-item"><span class="sec-icon">✅</span>حلول الأسئلة</a>
+        <a href="#lectures" class="sec-item"><span class="sec-icon">🎥</span>المحاضرات المرئية</a>
+        <a href="#offline" class="sec-item"><span class="sec-icon">📥</span>المكتبة المحفوظة</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const data = {
+      primary: ['الأول الابتدائي', 'الثاني الابتدائي', 'الثالث الابتدائي', 'الرابع الابتدائي', 'الخامس الابتدائي', 'السادس الابتدائي'],
+      middle: ['الأول المتوسط', 'الثاني المتوسط', 'الثالث المتوسط'],
+      prep: ['الرابع العلمي', 'الرابع الأدبي', 'الخامس العلمي', 'الخامس الأدبي', 'السادس العلمي', 'السادس الأدبي']
+    };
+
+    function selectStage(stage, btn) {
+      document.querySelectorAll('.stage-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sectionsBox').classList.remove('show');
+      renderGrades(stage);
+    }
+
+    function renderGrades(stage) {
+      const container = document.getElementById('gradesContainer');
+      container.innerHTML = '';
+      data[stage].forEach(grade => {
+        const div = document.createElement('div');
+        div.className = 'grade-card';
+        div.textContent = grade;
+        div.onclick = () => {
+          document.querySelectorAll('.grade-card').forEach(c => c.classList.remove('selected'));
+          div.classList.add('selected');
+          document.getElementById('selectedGradeTitle').textContent = 'أقسام ' + grade;
+          document.getElementById('sectionsBox').classList.add('show');
+        };
+        container.appendChild(div);
+      });
+    }
+
+    // تشغيل المرحلة الابتدائية افتراضياً
+    renderGrades('primary');
+  </script>
+
+</body>
+</html>
