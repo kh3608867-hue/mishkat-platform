@@ -4,53 +4,57 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self' https: data: blob:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://googleapis.com; font-src 'self' https://gstatic.com; media-src 'self' https: blob:;">
-<title>منصة مشكاة التعليمية | العراق</title>
+<title>منصة مشكاة التعليمية | نور المعرفة .. طريق النجاح</title>
 <link href="https://googleapis.com" rel="stylesheet">
 <style>
-:root{--bg:#f4f7fb;--card:#ffffff;--text:#0f172a;--muted:#64748b;--primary:#2563eb;--accent:#7c3aed;--gold:#f59e0b;--border:#e2e8f0;--shadow:0 4px 20px rgba(15,23,42,.06)}
-[data-theme="dark"]{--bg:#0b1120;--card:#1e293b;--text:#f8fafc;--muted:#94a3b8;--primary:#3b82f6;--accent:#8b5cf6;--border:#334155;--shadow:0 4px 20px rgba(0,0,0,.4)}
+:root{--bg:#061024;--card:#0c1b36;--text:#f8fafc;--muted:#94a3b8;--primary:#d4af37;--accent:#f59e0b;--gold:#d4af37;--border:rgba(212,175,55,.28);--shadow:0 8px 28px rgba(0,0,0,.45)}
+[data-theme="light"]{--bg:#f8fafc;--card:#ffffff;--text:#061024;--muted:#475569;--primary:#b45309;--accent:#d97706;--border:#e2e8f0;--shadow:0 4px 20px rgba(6,16,36,.08)}
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Cairo',sans-serif;-webkit-tap-highlight-color:transparent;user-select:none}
 body{background:var(--bg);color:var(--text);padding-bottom:85px;transition:.3s}
 .hidden{display:none!important}
-.header{background:linear-gradient(135deg,#1e3a8a,#4f46e5);color:#fff;padding:18px 16px 26px;border-radius:0 0 26px 26px;box-shadow:var(--shadow)}
+.header{background:linear-gradient(145deg,#040b18,#0d2147);color:#fff;padding:18px 16px 26px;border-radius:0 0 28px 28px;border-bottom:2px solid #d4af37;box-shadow:var(--shadow)}
 .top-bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
-.logo{font-size:1.35rem;font-weight:900;display:flex;align-items:center;gap:6px}
-.icon-btn{background:rgba(255,255,255,.15);border:none;color:#fff;width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:1rem}
-.progress-card{background:rgba(255,255,255,.14);backdrop-filter:blur(8px);padding:12px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.2)}
-.bar-bg{background:rgba(0,0,0,.25);height:8px;border-radius:99px;overflow:hidden;margin-top:6px}
-.bar-fill{background:linear-gradient(90deg,#38bdf8,#4ade80);height:100%;width:0%;transition:.4s}
+.logo{font-size:1.25rem;font-weight:900;display:flex;align-items:center;gap:8px;color:#f3d266}
+.logo img{width:42px;height:42px;object-fit:cover;border-radius:12px;border:1.5px solid #d4af37}
+.icon-btn{background:rgba(212,175,55,.15);border:1px solid rgba(212,175,55,.35);color:#f3d266;width:36px;height:36px;border-radius:12px;cursor:pointer;font-size:1rem}
+.progress-card{background:rgba(255,255,255,.06);backdrop-filter:blur(8px);padding:12px 14px;border-radius:16px;border:1px solid rgba(212,175,55,.3)}
+.bar-bg{background:rgba(0,0,0,.4);height:8px;border-radius:99px;overflow:hidden;margin-top:6px}
+.bar-fill{background:linear-gradient(90deg,#b48811,#f3d266);height:100%;width:0%;transition:.4s}
 .container{padding:16px;max-width:600px;margin:auto}
 .card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:14px;margin-bottom:12px;box-shadow:var(--shadow)}
+.hero-banner{width:100%;border-radius:18px;border:1.5px solid #d4af37;margin-bottom:14px;box-shadow:0 8px 24px rgba(0,0,0,.5);display:block}
+.stage-tabs{display:flex;gap:8px;margin-bottom:14px}
+.stage-tab{flex:1;padding:10px 6px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:800;font-size:.82rem;cursor:pointer;text-align:center;transition:.2s}
+.stage-tab.active{background:linear-gradient(135deg,#b48811,#e6c153);color:#061024;border-color:transparent;box-shadow:0 4px 14px rgba(212,175,55,.35)}
 .grid-2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .stage-card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px 12px;text-align:center;cursor:pointer;box-shadow:var(--shadow);transition:.2s}
-.stage-card:active{transform:scale(.97)}
-.btn-main{width:100%;background:linear-gradient(135deg,var(--primary),var(--accent));color:#fff;border:none;padding:12px;border-radius:14px;font-weight:800;font-size:.95rem;cursor:pointer;margin-top:8px}
-.btn-gold{background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff}
-.badge-vip{background:#fef3c7;color:#b45309;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:8px}
-.badge-free{background:#e0f2fe;color:#0369a1;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:8px}
-.video-wrap{position:relative;background:#000;border-radius:16px;overflow:hidden;margin-bottom:10px}
+.stage-card:active{transform:scale(.97);border-color:#d4af37}
+.btn-main{width:100%;background:linear-gradient(135deg,#b48811,#e6c153);color:#061024;border:none;padding:12px;border-radius:14px;font-weight:900;font-size:.95rem;cursor:pointer;margin-top:8px}
+.btn-dark{background:#1e293b;color:#f3d266;border:1px solid rgba(212,175,55,.4)}
+.badge-vip{background:rgba(212,175,55,.2);color:#f3d266;border:1px solid #d4af37;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:8px}
+.badge-free{background:rgba(56,189,248,.15);color:#7dd3fc;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:8px}
+.video-wrap{position:relative;background:#000;border-radius:16px;overflow:hidden;margin-bottom:10px;border:1px solid var(--border)}
 video{width:100%;display:block;max-height:240px}
-.watermark{position:absolute;top:12px;right:12px;color:rgba(255,255,255,.35);font-size:.75rem;font-weight:800;pointer-events:none;animation:moveWm 12s infinite alternate}
+.watermark{position:absolute;top:12px;right:12px;color:rgba(243,210,102,.45);font-size:.75rem;font-weight:800;pointer-events:none;animation:moveWm 12s infinite alternate}
 @keyframes moveWm{0%{top:10%;right:10%}50%{top:75%;right:55%}100%{top:35%;right:20%}}
 .speed-row{display:flex;gap:6px;margin:8px 0}
 .speed-btn{flex:1;padding:7px;border-radius:10px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
-.speed-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
-.ad-banner{background:linear-gradient(90deg,#fef2f2,#fffbeb);border:1px dashed #f59e0b;color:#92400e;padding:10px;border-radius:12px;font-size:.8rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
-.quiz-opt{width:100%;text-align:right;padding:12px;margin:6px 0;border-radius:12px;border:1px solid var(--border);background:var(--card);color:var(--text);font-weight:700;cursor:pointer}
-.quiz-opt.correct{background:#dcfce7;border-color:#16a34a;color:#14532d}
-.quiz-opt.wrong{background:#fee2e2;border-color:#dc2626;color:#7f1d1d}
-.ai-explain{background:#eff6ff;border-right:4px solid #2563eb;color:#1e3a8a;padding:10px;border-radius:10px;font-size:.82rem;margin-top:8px}
-.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:var(--card);border-top:1px solid var(--border);display:flex;justify-content:space-around;padding:10px 0;z-index:50}
-.nav-item{background:none;border:none;color:var(--muted);font-size:.75rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
-.nav-item.active{color:var(--primary)}
-#privacyShield{position:fixed;inset:0;background:rgba(15,23,42,.97);backdrop-filter:blur(22px);color:#fff;z-index:9999;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
-#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#0f172a;color:#fff;padding:10px 18px;border-radius:99px;font-size:.82rem;font-weight:700;opacity:0;transition:.3s;z-index:999;pointer-events:none}
+.speed-btn.active{background:#d4af37;color:#061024;border-color:#d4af37}
+.ad-banner{background:rgba(212,175,55,.12);border:1px dashed #d4af37;color:#f3d266;padding:10px;border-radius:12px;font-size:.8rem;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.quiz-opt{width:100%;text-align:right;padding:12px;margin:6px 0;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-weight:700;cursor:pointer}
+.quiz-opt.correct{background:#14532d;border-color:#22c55e;color:#dcfce7}
+.quiz-opt.wrong{background:#7f1d1d;border-color:#ef4444;color:#fee2e2}
+.ai-explain{background:rgba(212,175,55,.12);border-right:4px solid #d4af37;color:#f3d266;padding:10px;border-radius:10px;font-size:.82rem;margin-top:8px}
+.nav-bottom{position:fixed;bottom:0;left:0;right:0;background:#040b18;border-top:1px solid rgba(212,175,55,.35);display:flex;justify-content:space-around;padding:10px 0;z-index:50}
+.nav-item{background:none;border:none;color:#94a3b8;font-size:.75rem;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.nav-item.active{color:#f3d266}
+#privacyShield{position:fixed;inset:0;background:rgba(4,11,24,.98);backdrop-filter:blur(22px);color:#f3d266;z-index:9999;display:none;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:24px}
+#toast{position:fixed;top:16px;left:50%;transform:translateX(-50%);background:#d4af37;color:#061024;padding:10px 18px;border-radius:99px;font-size:.82rem;font-weight:900;opacity:0;transition:.3s;z-index:999;pointer-events:none}
 .input-box{width:100%;padding:12px;border-radius:12px;border:1px solid var(--border);background:var(--bg);color:var(--text);margin:6px 0 12px;font-size:.9rem}
 </style>
 </head>
 <body oncontextmenu="return false">
 
-<!-- درع الحماية والتغويش ضد التصوير والنسخ -->
 <div id="privacyShield">
   <div style="font-size:3.2rem;margin-bottom:10px">🛡️</div>
   <h2 style="margin-bottom:6px">تم تفعيل درع حماية المحتوى</h2>
@@ -59,79 +63,79 @@ video{width:100%;display:block;max-height:240px}
 
 <div id="toast"></div>
 
-<!-- شاشة تسجيل الدخول -->
-<div id="viewAuth" class="container" style="padding-top:40px">
-  <div class="card" style="text-align:center;padding:24px 18px">
-    <div style="font-size:2.8rem">🎓</div>
-    <h1 style="font-size:1.4rem;font-weight:900;margin:6px 0">منصة مشكاة التعليمية</h1>
-    <p style="color:var(--muted);font-size:.85rem;margin-bottom:16px">سجّل دخولك لحفظ تقدمك الدراسي والوصول للمحاضرات</p>
+<div id="viewAuth" class="container" style="padding-top:24px">
+  <div class="card" style="text-align:center;padding:18px">
+    <img src="./logo.png" alt="منصة مشكاة" class="hero-banner" onerror="this.style.display='none'">
+    <h1 style="font-size:1.35rem;font-weight:900;color:#f3d266;margin:4px 0">منصة مشكاة التعليمية</h1>
+    <p style="color:var(--muted);font-size:.82rem;margin-bottom:14px">نور المعرفة .. طريق النجاح | سجّل دخولك للمتابعة</p>
     <input id="inpName" class="input-box" placeholder="اسم الطالب الثلاثي" maxlength="40">
     <input id="inpPhone" class="input-box" type="tel" placeholder="رقم الهاتف (07xxxxxxxxx)" maxlength="15">
-    <button class="btn-main" onclick="loginUser()">دخول إلى المنصة 🚀</button>
+    <button class="btn-main" onclick="loginUser()">دخول إلى المنصة 👑</button>
   </div>
 </div>
 
-<!-- التطبيق الرئيسي -->
 <div id="mainApp" class="hidden">
   <div class="header">
     <div class="top-bar">
-      <div class="logo">💡 مشكاة <span id="planBadge" class="badge-free">مجاني</span></div>
+      <div class="logo">
+        <img src="./logo.png" alt="شعار" onerror="this.style.display='none'">
+        <span>مشكاة</span>
+        <span id="planBadge" class="badge-free">مجاني</span>
+      </div>
       <div style="display:flex;gap:8px">
         <button class="icon-btn" onclick="shareApp()" title="مشاركة">🔗</button>
         <button class="icon-btn" onclick="toggleTheme()" title="المظهر">🌓</button>
         <button class="icon-btn" onclick="logoutUser()" title="خروج">🚪</button>
       </div>
     </div>
-    <div style="font-size:.9rem;margin-bottom:10px">أهلاً بك يا بطل، <strong id="userNameDisplay">طالب</strong> 👋</div>
+    <div style="font-size:.9rem;margin-bottom:10px">أهلاً بك يا بطل، <strong id="userNameDisplay" style="color:#f3d266">طالب</strong> 👋</div>
     <div class="progress-card">
       <div style="display:flex;justify-content:space-between;font-size:.8rem;font-weight:700">
         <span>إنجازك الدراسي الكلي</span>
-        <span id="progText">0%</span>
+        <span id="progText" style="color:#f3d266">0%</span>
       </div>
       <div class="bar-bg"><div id="progBar" class="bar-fill"></div></div>
     </div>
   </div>
 
-  <!-- الرئيسية: المراحل الدراسية -->
   <div id="viewHome" class="container">
-    <div id="vipPromoCard" class="card" style="background:linear-gradient(135deg,#fffbeb,#fef3c7);border-color:#f59e0b;display:flex;justify-content:space-between;align-items:center">
+    <div id="vipPromoCard" class="card" style="background:linear-gradient(135deg,#182848,#0c1b36);border:1.5px solid #d4af37;display:flex;justify-content:space-between;align-items:center">
       <div>
-        <div style="font-weight:900;color:#92400e;font-size:.92rem">اشترك في مشكاة VIP 👑</div>
-        <div style="font-size:.75rem;color:#b45309">بدون إعلانات + اختبارات AI + أوفلاين 3 أيام</div>
+        <div style="font-weight:900;color:#f3d266;font-size:.92rem">اشترك في مشكاة VIP 👑</div>
+        <div style="font-size:.75rem;color:#cbd5e1">بدون إعلانات + اختبارات AI + أوفلاين 15 يوم</div>
       </div>
-      <button class="btn-main btn-gold" style="width:auto;padding:8px 14px;margin:0;font-size:.8rem" onclick="navTo('viewVip')">ترقية الآن</button>
+      <button class="btn-main" style="width:auto;padding:8px 14px;margin:0;font-size:.8rem" onclick="navTo('viewVip')">ترقية الآن</button>
     </div>
 
-    <h3 style="margin:12px 0 10px;font-size:1rem">اختر مرحلتك الدراسية (المنهج العراقي)</h3>
+    <h3 style="margin:12px 0 10px;font-size:1rem;color:#f3d266">اختر مرحلتك الدراسية (المنهج العراقي)</h3>
+    <div class="stage-tabs">
+      <button id="stPrim" class="stage-tab active" onclick="filterStage('prim',this)">🎒 الابتدائية</button>
+      <button id="stMid" class="stage-tab" onclick="filterStage('mid',this)">📘 المتوسطة</button>
+      <button id="stPrep" class="stage-tab" onclick="filterStage('prep',this)">🎓 الإعدادية</button>
+    </div>
     <div id="gradesGrid" class="grid-2"></div>
   </div>
 
-  <!-- المواد الدراسية -->
   <div id="viewSubjects" class="container hidden">
-    <button class="icon-btn" style="background:var(--card);color:var(--text);width:auto;padding:0 12px;margin-bottom:10px;border:1px solid var(--border)" onclick="navTo('viewHome')">← رجوع للمراحل</button>
-    <h3 id="gradeTitle" style="margin-bottom:10px"></h3>
+    <button class="icon-btn" style="width:auto;padding:0 12px;margin-bottom:10px" onclick="navTo('viewHome')">← رجوع للمراحل</button>
+    <h3 id="gradeTitle" style="margin-bottom:10px;color:#f3d266"></h3>
     <div id="subjectsList"></div>
   </div>
 
-  <!-- قائمة الدروس والمحاضرات -->
   <div id="viewLessons" class="container hidden">
-    <button class="icon-btn" style="background:var(--card);color:var(--text);width:auto;padding:0 12px;margin-bottom:10px;border:1px solid var(--border)" onclick="navTo('viewSubjects')">← رجوع للمواد</button>
-    <h3 id="subTitle" style="margin-bottom:10px"></h3>
+    <button class="icon-btn" style="width:auto;padding:0 12px;margin-bottom:10px" onclick="navTo('viewSubjects')">← رجوع للمواد</button>
+    <h3 id="subTitle" style="margin-bottom:10px;color:#f3d266"></h3>
     <div id="lessonsList"></div>
   </div>
 
-  <!-- مشغل المحاضرة -->
   <div id="viewPlayer" class="container hidden">
-    <button class="icon-btn" style="background:var(--card);color:var(--text);width:auto;padding:0 12px;margin-bottom:10px;border:1px solid var(--border)" onclick="closePlayer()">← إنهاء المحاضرة</button>
-    
-    <!-- إعلان يظهر لغير المشتركين فقط -->
+    <button class="icon-btn" style="width:auto;padding:0 12px;margin-bottom:10px" onclick="closePlayer()">← إنهاء المحاضرة</button>
     <div id="freeAdBox" class="ad-banner">
       <span>📢 إعلان: احذف الإعلانات وافتح جميع الميزات باشتراك VIP</span>
-      <button style="background:#d97706;color:#fff;border:none;padding:4px 8px;border-radius:8px;font-size:.72rem;font-weight:700;cursor:pointer" onclick="navTo('viewVip')">إزالة</button>
+      <button style="background:#d4af37;color:#061024;border:none;padding:4px 8px;border-radius:8px;font-size:.72rem;font-weight:900;cursor:pointer" onclick="navTo('viewVip')">إزالة</button>
     </div>
-
     <div class="card">
-      <h3 id="playerTitle" style="font-size:1rem;margin-bottom:8px"></h3>
+      <h3 id="playerTitle" style="font-size:1rem;margin-bottom:8px;color:#f3d266"></h3>
       <div class="video-wrap">
         <video id="lectureVideo" controls controlsList="nodownload" playsinline></video>
         <div id="wmText" class="watermark"></div>
@@ -147,41 +151,37 @@ video{width:100%;display:block;max-height:240px}
     </div>
   </div>
 
-  <!-- الاختبارات الذكية AI (VIP فقط) -->
   <div id="viewQuiz" class="container hidden">
     <div id="quizLocked" class="card" style="text-align:center;padding:28px 16px">
       <div style="font-size:2.8rem">🤖🔒</div>
-      <h3 style="margin:8px 0">الاختبارات الذكية بالذكاء الاصطناعي (VIP)</h3>
+      <h3 style="margin:8px 0;color:#f3d266">الاختبارات الذكية بالذكاء الاصطناعي (VIP)</h3>
       <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">هذه الميزة مخصصة للمشتركين فقط لتوليد أسئلة وزارية وتصحيحها مع شرح ذكي فوري.</p>
-      <button class="btn-main btn-gold" onclick="navTo('viewVip')">فتح الميزة عبر الاشتراك 👑</button>
+      <button class="btn-main" onclick="navTo('viewVip')">فتح الميزة عبر الاشتراك 👑</button>
     </div>
     <div id="quizContainer" class="card hidden"></div>
   </div>
 
-  <!-- المحفوظات بدون إنترنت 3 أيام -->
   <div id="viewSaved" class="container hidden">
-    <h3 style="margin-bottom:10px">التحميلات بدون إنترنت (صلاحية 3 أيام) 📥</h3>
+    <h3 style="margin-bottom:10px;color:#f3d266">التحميلات بدون إنترنت (صلاحية 15 يوماً لـ VIP) 📥</h3>
     <div id="savedContainer"></div>
   </div>
 
-  <!-- صفحة الاشتراك VIP -->
   <div id="viewVip" class="container hidden">
     <div class="card" style="text-align:center;padding:22px 16px">
       <div style="font-size:2.8rem">👑</div>
-      <h2 style="font-weight:900;margin:6px 0">اشتراك مشكاة الفخم (VIP)</h2>
-      <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">استمتع بتجربة دراسية متكاملة بدون قيود</p>
-      <div style="text-align:right;font-size:.88rem;line-height:2;background:var(--bg);padding:12px;border-radius:14px;margin-bottom:14px">
+      <h2 style="font-weight:900;margin:6px 0;color:#f3d266">اشتراك مشكاة الفخم (VIP)</h2>
+      <p style="font-size:.85rem;color:var(--muted);margin-bottom:14px">نور المعرفة .. طريق النجاح بدون قيود</p>
+      <div style="text-align:right;font-size:.88rem;line-height:2;background:var(--bg);padding:12px;border-radius:14px;margin-bottom:14px;border:1px solid var(--border)">
         ✅ إزالة جميع الإعلانات من المحاضرات<br>
         ✅ فتح الاختبارات الذكية بالذكاء الاصطناعي 🤖<br>
-        ✅ حفظ المحاضرات والعمل بدون إنترنت 3 أيام 📥<br>
+        ✅ حفظ المحاضرات والعمل بدون إنترنت لمدة 15 يوماً 📥<br>
         ✅ فتح الملازم الذهبية والحلول الوزارية الكاملة 📚
       </div>
       <input id="vipCodeInput" class="input-box" placeholder="أدخل كود التفعيل (جرب: MISHKAT2026)">
-      <button class="btn-main btn-gold" onclick="activateVip()">تفعيل الاشتراك الآن ✨</button>
+      <button class="btn-main" onclick="activateVip()">تفعيل الاشتراك الآن ✨</button>
     </div>
   </div>
 
-  <!-- شريط التنقل السفلي -->
   <div class="nav-bottom">
     <button id="tabHome" class="nav-item active" onclick="navTo('viewHome')"><span>🏠</span>الرئيسية</button>
     <button id="tabQuiz" class="nav-item" onclick="openQuickQuiz()"><span>🤖</span>اختبار AI</button>
@@ -191,30 +191,38 @@ video{width:100%;display:block;max-height:240px}
 </div>
 
 <script>
-const THREE_DAYS = 3 * 24 * 60 * 60 * 1000;
-let appData = JSON.parse(localStorage.getItem('mishkat_v3')) || {
-  user: null, vip: false, completed: [], saved: []
-};
+const FIFTEEN_DAYS = 15 * 24 * 60 * 60 * 1000;
+let appData = JSON.parse(localStorage.getItem('mishkat_v3')) || {user:null, vip:false, completed:[], saved:[]};
 
-// أضف روابط محاضراتك الحقيقية (.mp4) هنا لكل درس
 const customLinks = {
   'l1': 'https://mozilla.net',
   'l2': 'https://mozilla.net'
 };
 
 const grades = [
-  {id:'g6p', n:'السادس الابتدائي', icon:'🎒'},
-  {id:'g3m', n:'الثالث المتوسط', icon:'📘'},
-  {id:'g6s', n:'السادس العلمي', icon:'🔬'},
-  {id:'g6a', n:'السادس الأدبي', icon:'⚖️'}
+  {id:'p1', stage:'prim', n:'الأول الابتدائي', icon:'✏️'},
+  {id:'p2', stage:'prim', n:'الثاني الابتدائي', icon:'🖍️'},
+  {id:'p3', stage:'prim', n:'الثالث الابتدائي', icon:'📖'},
+  {id:'p4', stage:'prim', n:'الرابع الابتدائي', icon:'📓'},
+  {id:'p5', stage:'prim', n:'الخامس الابتدائي', icon:'📙'},
+  {id:'p6', stage:'prim', n:'السادس الابتدائي', icon:'🎒'},
+  {id:'m1', stage:'mid', n:'الأول المتوسط', icon:'📗'},
+  {id:'m2', stage:'mid', n:'الثاني المتوسط', icon:'📕'},
+  {id:'m3', stage:'mid', n:'الثالث المتوسط', icon:'📘'},
+  {id:'s4', stage:'prep', n:'الرابع العلمي', icon:'🧪'},
+  {id:'a4', stage:'prep', n:'الرابع الأدبي', icon:'📜'},
+  {id:'s5', stage:'prep', n:'الخامس العلمي', icon:'🧬'},
+  {id:'a5', stage:'prep', n:'الخامس الأدبي', icon:'🌍'},
+  {id:'s6', stage:'prep', n:'السادس العلمي', icon:'🔬'},
+  {id:'a6', stage:'prep', n:'السادس الأدبي', icon:'⚖️'}
 ];
 
-const subjects = [
-  {id:'math', n:'الرياضيات', icon:'📐'},
-  {id:'phys', n:'الفيزياء', icon:'⚡'},
-  {id:'chem', n:'الكيمياء', icon:'🧪'},
-  {id:'ar', n:'اللغة العربية', icon:'🖋️'}
-];
+const subjectsByStage = {
+  prim:[{id:'ar',n:'القراءة / اللغة العربية',icon:'🖋️'},{id:'math',n:'الرياضيات',icon:'📐'},{id:'sci',n:'العلوم',icon:'🌱'},{id:'en',n:'اللغة الإنكليزية',icon:'🔤'},{id:'isl',n:'التربية الإسلامية',icon:'🕌'},{id:'soc',n:'الاجتماعيات',icon:'🗺️'}],
+  mid:[{id:'math',n:'الرياضيات',icon:'📐'},{id:'phys',n:'الفيزياء',icon:'⚡'},{id:'chem',n:'الكيمياء',icon:'🧪'},{id:'bio',n:'الأحياء',icon:'🧬'},{id:'ar',n:'اللغة العربية',icon:'🖋️'},{id:'en',n:'اللغة الإنكليزية',icon:'🔤'},{id:'isl',n:'التربية الإسلامية',icon:'🕌'},{id:'soc',n:'الاجتماعيات',icon:'🗺️'}],
+  prep_sci:[{id:'math',n:'الرياضيات',icon:'📐'},{id:'phys',n:'الفيزياء',icon:'⚡'},{id:'chem',n:'الكيمياء',icon:'🧪'},{id:'bio',n:'الأحياء',icon:'🧬'},{id:'ar',n:'اللغة العربية',icon:'🖋️'},{id:'en',n:'اللغة الإنكليزية',icon:'🔤'},{id:'isl',n:'التربية الإسلامية',icon:'🕌'}],
+  prep_art:[{id:'hist',n:'التاريخ',icon:'🏛️'},{id:'geo',n:'الجغرافية',icon:'🌍'},{id:'econ',n:'الاقتصاد',icon:'📊'},{id:'math',n:'الرياضيات',icon:'📐'},{id:'ar',n:'اللغة العربية',icon:'🖋️'},{id:'en',n:'اللغة الإنكليزية',icon:'🔤'},{id:'isl',n:'التربية الإسلامية',icon:'🕌'}]
+};
 
 const lessonsData = [
   {id:'l1', title:'المحاضرة 1: الأساسيات والمفاهيم الوزارية', type:'video', vip:false},
@@ -227,206 +235,146 @@ const aiQuestions = [
   {q:'إذا كانت سرعة التفاعل تتضاعف بزيادة الحرارة، فهذا يعود إلى:', opts:['زيادة طاقة التنشيط','زيادة عدد التصادمات الفعالة','نقصان التركيز'], a:1, exp:'رفع درجة الحرارة يزيد الطاقة الحركية للجزيئات فتزداد التصادمات الفعالة.'}
 ];
 
-let curGrade = grades[0], curSub = subjects[0], qIdx = 0, qScore = 0;
+let curStage='prim', curGrade=grades[0], curSub=subjectsByStage.prim[0], qIdx=0, qScore=0;
 
 function esc(s){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
 function saveApp(){localStorage.setItem('mishkat_v3',JSON.stringify(appData));updateUI()}
 
 function loginUser(){
-  const name = document.getElementById('inpName').value.trim();
-  const phone = document.getElementById('inpPhone').value.trim();
-  if(name.length < 3 || phone.length < 10){toast('يرجى إدخال الاسم ورقم الهاتف بشكل صحيح ⚠️');return}
-  appData.user = {name, phone};
-  saveApp();
-  initSession();
+  const name=document.getElementById('inpName').value.trim();
+  const phone=document.getElementById('inpPhone').value.trim();
+  if(name.length<3||phone.length<10){toast('يرجى إدخال الاسم ورقم الهاتف بشكل صحيح ⚠️');return}
+  appData.user={name,phone};saveApp();initSession();
 }
 
-function logoutUser(){
-  if(confirm('هل تريد تسجيل الخروج؟')){appData.user = null;saveApp();location.reload()}
-}
+function logoutUser(){if(confirm('هل تريد تسجيل الخروج؟')){appData.user=null;saveApp();location.reload()}}
 
 function initSession(){
-  if(!appData.user) return;
+  if(!appData.user)return;
   document.getElementById('viewAuth').classList.add('hidden');
   document.getElementById('mainApp').classList.remove('hidden');
-  document.getElementById('userNameDisplay').innerText = appData.user.name;
-  document.getElementById('wmText').innerText = `${appData.user.name} | ${appData.user.phone}`;
-  updateUI();
-  renderGrades();
+  document.getElementById('userNameDisplay').innerText=appData.user.name;
+  document.getElementById('wmText').innerText=`${appData.user.name} | ${appData.user.phone}`;
+  updateUI();renderGrades();
 }
 
 function updateUI(){
-  const badge = document.getElementById('planBadge');
-  const promo = document.getElementById('vipPromoCard');
-  const adBox = document.getElementById('freeAdBox');
-  if(appData.vip){
-    badge.innerText = 'VIP 👑'; badge.className = 'badge-vip';
-    if(promo) promo.classList.add('hidden');
-    if(adBox) adBox.classList.add('hidden');
-  }else{
-    badge.innerText = 'مجاني'; badge.className = 'badge-free';
-    if(promo) promo.classList.remove('hidden');
-    if(adBox) adBox.classList.remove('hidden');
-  }
-  const pct = Math.min(100, Math.round((appData.completed.length / 12) * 100));
-  document.getElementById('progText').innerText = pct + '%';
-  document.getElementById('progBar').style.width = pct + '%';
+  const badge=document.getElementById('planBadge'), promo=document.getElementById('vipPromoCard'), adBox=document.getElementById('freeAdBox');
+  if(appData.vip){badge.innerText='VIP 👑';badge.className='badge-vip';if(promo)promo.classList.add('hidden');if(adBox)adBox.classList.add('hidden')}
+  else{badge.innerText='مجاني';badge.className='badge-free';if(promo)promo.classList.remove('hidden');if(adBox)adBox.classList.remove('hidden')}
+  const pct=Math.min(100,Math.round((appData.completed.length/12)*100));
+  document.getElementById('progText').innerText=pct+'%';
+  document.getElementById('progBar').style.width=pct+'%';
 }
 
 function activateVip(){
-  const code = document.getElementById('vipCodeInput').value.trim().toUpperCase();
-  if(code === 'MISHKAT2026' || code === 'VIP'){
-    appData.vip = true;
-    saveApp();
-    toast('🎉 مبروك! تم تفعيل حسابك الفخم VIP بنجاح');
-    navTo('viewHome');
-  }else{
-    toast('كود التفعيل غير صحيح ❌ (جرب: MISHKAT2026)');
-  }
+  const code=document.getElementById('vipCodeInput').value.trim().toUpperCase();
+  if(code==='MISHKAT2026'||code==='VIP'){appData.vip=true;saveApp();toast('🎉 مبروك! تم تفعيل حسابك الفخم VIP بنجاح');navTo('viewHome')}
+  else{toast('كود التفعيل غير صحيح ❌ (جرب: MISHKAT2026)')}
 }
 
+function filterStage(st,btn){curStage=st;document.querySelectorAll('.stage-tab').forEach(b=>b.classList.remove('active'));btn.classList.add('active');renderGrades()}
+
 function renderGrades(){
-  const g = document.getElementById('gradesGrid'); g.innerHTML = '';
-  grades.forEach(x=>{
-    g.innerHTML += `<div class="stage-card" onclick="openGrade('${x.id}')"><div style="font-size:2rem;margin-bottom:6px">${x.icon}</div><div style="font-weight:800;font-size:.9rem">${x.n}</div></div>`;
+  const g=document.getElementById('gradesGrid');g.innerHTML='';
+  grades.filter(x=>x.stage===curStage).forEach(x=>{
+    g.innerHTML+=`<div class="stage-card" onclick="openGrade('${x.id}')"><div style="font-size:2rem;margin-bottom:6px">${x.icon}</div><div style="font-weight:800;font-size:.9rem">${x.n}</div></div>`;
   });
 }
 
+function getGradeSubjects(g){
+  if(g.stage==='prim')return subjectsByStage.prim;
+  if(g.stage==='mid')return subjectsByStage.mid;
+  return g.id.startsWith('a')?subjectsByStage.prep_art:subjectsByStage.prep_sci;
+}
+
 function openGrade(id){
-  curGrade = grades.find(x=>x.id===id);
-  document.getElementById('gradeTitle').innerText = 'مواد ' + curGrade.n;
-  const s = document.getElementById('subjectsList'); s.innerHTML = '';
-  subjects.forEach(sub=>{
-    s.innerHTML += `<div class="card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openSubject('${sub.id}')">
-      <div style="font-weight:800">${sub.icon} ${sub.n}</div>
-      <span style="color:var(--primary);font-weight:800">دخول ←</span>
-    </div>`;
+  curGrade=grades.find(x=>x.id===id);
+  document.getElementById('gradeTitle').innerText='مواد '+curGrade.n;
+  const s=document.getElementById('subjectsList');s.innerHTML='';
+  getGradeSubjects(curGrade).forEach(sub=>{
+    s.innerHTML+=`<div class="card" style="display:flex;justify-content:space-between;align-items:center;cursor:pointer" onclick="openSubject('${sub.id}')"><div style="font-weight:800">${sub.icon} ${sub.n}</div><span style="color:#f3d266;font-weight:800">دخول ←</span></div>`;
   });
   navTo('viewSubjects');
 }
 
 function openSubject(subId){
-  curSub = subjects.find(x=>x.id===subId) || subjects[0];
-  document.getElementById('subTitle').innerText = `${curSub.n} - ${curGrade.n}`;
-  const l = document.getElementById('lessonsList'); l.innerHTML = '';
+  const list=getGradeSubjects(curGrade);
+  curSub=list.find(x=>x.id===subId)||list[0];
+  document.getElementById('subTitle').innerText=`${curSub.n} - ${curGrade.n}`;
+  const l=document.getElementById('lessonsList');l.innerHTML='';
   lessonsData.forEach(item=>{
-    const done = appData.completed.includes(item.id) ? '✅ ' : '';
-    const lock = (item.vip && !appData.vip) ? '<span class="badge-vip">VIP 👑</span>' : '<span class="badge-free">متاح</span>';
-    l.innerHTML += `<div class="card">
-      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
-        <div style="font-weight:800;font-size:.92rem">${done}${esc(item.title)}</div>
-        ${lock}
-      </div>
-      <div style="display:flex;gap:8px">
-        <button class="btn-main" style="margin:0;padding:8px;font-size:.82rem" onclick="openItem('${item.id}','${esc(item.title)}',${item.vip},'${item.type}')">تشغيل المحاضرة ▶️</button>
-        <button class="btn-main" style="margin:0;padding:8px;font-size:.82rem;background:#0f172a" onclick="saveOffline('${item.id}','${esc(item.title)}',${item.vip})">حفظ 3 أيام 📥</button>
-      </div>
-    </div>`;
+    const done=appData.completed.includes(item.id)?'✅ ':'';
+    const lock=(item.vip&&!appData.vip)?'<span class="badge-vip">VIP 👑</span>':'<span class="badge-free">متاح</span>';
+    l.innerHTML+=`<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><div style="font-weight:800;font-size:.92rem">${done}${esc(item.title)}</div>${lock}</div><div style="display:flex;gap:8px"><button class="btn-main" style="margin:0;padding:8px;font-size:.82rem" onclick="openItem('${item.id}','${esc(item.title)}',${item.vip},'${item.type}')">تشغيل المحاضرة ▶️</button><button class="btn-main btn-dark" style="margin:0;padding:8px;font-size:.82rem" onclick="saveOffline('${item.id}','${esc(item.title)}')">حفظ 15 يوم 📥</button></div></div>`;
   });
   navTo('viewLessons');
 }
 
 function markLessonComplete(id){
-  if(!id) return;
+  if(!id)return;
   if(!appData.completed.includes(id)){appData.completed.push(id);saveApp()}
   toast('✅ تم إكمال المحاضرة بنجاح!');
-  const btn = document.getElementById('completeBtn');
-  if(btn){btn.innerText='✅ تم إكمال المحاضرة';btn.style.background='#16a34a'}
+  const btn=document.getElementById('completeBtn');
+  if(btn){btn.innerText='✅ تم إكمال المحاضرة';btn.style.background='#16a34a';btn.style.color='#fff'}
 }
 
 function openItem(id,title,isVip,type){
-  if(isVip && !appData.vip){toast('هذه الميزة للمشتركين فقط 👑');navTo('viewVip');return}
-  if(type === 'video'){
-    document.getElementById('playerTitle').innerText = title;
-    const vid = document.getElementById('lectureVideo');
-    vid.src = customLinks[id] || 'https://mozilla.net';
-    let btn = document.getElementById('completeBtn');
-    if(!btn){
-      btn = document.createElement('button');
-      btn.id = 'completeBtn';
-      btn.className = 'btn-main';
-      document.querySelector('#viewPlayer .quiz-box').appendChild(btn);
-    }
-    const isDone = appData.completed.includes(id);
-    btn.innerText = isDone ? '✅ تم إكمال المحاضرة' : 'تحديد كـ (تم إكمال المحاضرة) ✅';
-    btn.style.background = isDone ? '#16a34a' : 'var(--primary)';
-    btn.onclick = () => markLessonComplete(id);
+  if(isVip&&!appData.vip){toast('هذه الميزة للمشتركين فقط 👑');navTo('viewVip');return}
+  if(type==='video'){
+    document.getElementById('playerTitle').innerText=title;
+    const vid=document.getElementById('lectureVideo');
+    vid.src=customLinks[id]||'https://mozilla.net';
+    let btn=document.getElementById('completeBtn');
+    if(!btn){btn=document.createElement('button');btn.id='completeBtn';btn.className='btn-main';document.querySelector('#viewPlayer .quiz-box').appendChild(btn)}
+    const isDone=appData.completed.includes(id);
+    btn.innerText=isDone?'✅ تم إكمال المحاضرة':'تحديد كـ (تم إكمال المحاضرة) ✅';
+    btn.style.background=isDone?'#16a34a':'';btn.style.color=isDone?'#fff':'';
+    btn.onclick=()=>markLessonComplete(id);
     navTo('viewPlayer');
-  }else{
-    markLessonComplete(id);
-    toast('تم فتح الملزمة بنجاح 📄');
-  }
+  }else{markLessonComplete(id);toast('تم فتح الملزمة بنجاح 📄')}
 }
 
-function setSpeed(rate,btn){
-  document.getElementById('lectureVideo').playbackRate = rate;
-  document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  toast(`السرعة: ${rate}x ⚡`);
-}
+function setSpeed(rate,btn){document.getElementById('lectureVideo').playbackRate=rate;document.querySelectorAll('.speed-btn').forEach(b=>b.classList.remove('active'));btn.classList.add('active');toast(`السرعة: ${rate}x ⚡`)}
+function closePlayer(){const v=document.getElementById('lectureVideo');v.pause();v.src='';openSubject(curSub.id)}
 
-function closePlayer(){
-  const v = document.getElementById('lectureVideo');
-  v.pause(); v.src = '';
-  openSubject(curSub.id);
-}
-
-function saveOffline(id,title,isVip){
-  if(isVip && !appData.vip){toast('ميزة الأوفلاين 3 أيام للمشتركين فقط 👑');navTo('viewVip');return}
-  appData.saved = appData.saved.filter(x=>x.id!==id);
-  appData.saved.push({id,title,grade:curGrade.n,exp:Date.now()+THREE_DAYS});
-  saveApp();
-  toast('تم الحفظ للعمل 3 أيام بدون إنترنت ✓');
+function saveOffline(id,title){
+  if(!appData.vip){toast('ميزة الحفظ بدون إنترنت (15 يوماً) لمشتركي VIP فقط 👑');navTo('viewVip');return}
+  appData.saved=appData.saved.filter(x=>x.id!==id);
+  appData.saved.push({id,title,grade:curGrade.n,exp:Date.now()+FIFTEEN_DAYS});
+  saveApp();toast('تم الحفظ للعمل 15 يوماً بدون إنترنت ✓');
 }
 
 function renderSaved(){
-  const c = document.getElementById('savedContainer');
-  const now = Date.now();
-  appData.saved = appData.saved.filter(x=>x.exp>now);
-  saveApp();
-  if(!appData.saved.length){
-    c.innerHTML = '<div class="card" style="text-align:center;padding:30px;color:var(--muted)">لا توجد دروس محفوظة أو انتهت صلاحية الـ 3 أيام 📥</div>';
-    return;
-  }
-  c.innerHTML = '';
+  const c=document.getElementById('savedContainer'), now=Date.now();
+  appData.saved=appData.saved.filter(x=>x.exp>now);saveApp();
+  if(!appData.saved.length){c.innerHTML='<div class="card" style="text-align:center;padding:30px;color:var(--muted)">لا توجد دروس محفوظة أو انتهت صلاحية الـ 15 يوماً 📥</div>';return}
+  c.innerHTML='';
   appData.saved.forEach((x,i)=>{
-    const hrs = Math.ceil((x.exp-now)/(1000*60*60));
-    c.innerHTML += `<div class="card" style="display:flex;justify-content:space-between;align-items:center">
-      <div><div style="font-weight:800;font-size:.9rem">${esc(x.title)}</div><div style="font-size:.75rem;color:var(--primary)">متبقي ${hrs} ساعة بدون نت ⏳</div></div>
-      <button style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:10px;font-weight:700;cursor:pointer" onclick="appData.saved.splice(${i},1);saveApp();renderSaved()">حذف</button>
-    </div>`;
+    const remMs=x.exp-now, days=Math.floor(remMs/(1000*60*60*24)), hrs=Math.ceil((remMs%(1000*60*60*24))/(1000*60*60));
+    c.innerHTML+=`<div class="card" style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:800;font-size:.9rem">${esc(x.title)}</div><div style="font-size:.75rem;color:#f3d266">متبقي ${days} يوم و ${hrs} ساعة بدون نت ⏳</div></div><button style="background:#ef4444;color:#fff;border:none;padding:6px 10px;border-radius:10px;font-weight:700;cursor:pointer" onclick="appData.saved.splice(${i},1);saveApp();renderSaved()">حذف</button></div>`;
   });
 }
 
 function openQuickQuiz(){
   navTo('viewQuiz');
-  if(!appData.vip){
-    document.getElementById('quizLocked').classList.remove('hidden');
-    document.getElementById('quizContainer').classList.add('hidden');
-    return;
-  }
-  document.getElementById('quizLocked').classList.add('hidden');
-  document.getElementById('quizContainer').classList.remove('hidden');
-  qIdx = 0; qScore = 0;
-  renderQuestion();
+  if(!appData.vip){document.getElementById('quizLocked').classList.remove('hidden');document.getElementById('quizContainer').classList.add('hidden');return}
+  document.getElementById('quizLocked').classList.add('hidden');document.getElementById('quizContainer').classList.remove('hidden');
+  qIdx=0;qScore=0;renderQuestion();
 }
 
 function renderQuestion(){
-  const c = document.getElementById('quizContainer');
-  if(qIdx >= aiQuestions.length){
-    c.innerHTML = `<div style="text-align:center;padding:16px"><div style="font-size:2.8rem">🏆</div><h3>نتيجتك: ${qScore} من ${aiQuestions.length}</h3><p style="font-size:.85rem;color:var(--muted);margin:8px 0">تم التصحيح الذاتي بواسطة مشكاة AI</p><button class="btn-main" onclick="navTo('viewHome')">العودة للرئيسية</button></div>`;
-    return;
-  }
-  const item = aiQuestions[qIdx];
-  let opts = '';
-  item.opts.forEach((o,i)=>{opts += `<button class="quiz-opt" onclick="checkAns(this,${i},${item.a})">${esc(o)}</button>`});
-  c.innerHTML = `<div style="font-size:.8rem;color:var(--primary);font-weight:800">سؤال ${qIdx+1} من ${aiQuestions.length}</div><h3 style="font-size:1.05rem;margin:8px 0">${esc(item.q)}</h3>${opts}<div id="aiExpBox" class="ai-explain hidden">🤖 <strong>توضيح المعلم الذكي:</strong> ${esc(item.exp)}</div>`;
+  const c=document.getElementById('quizContainer');
+  if(qIdx>=aiQuestions.length){c.innerHTML=`<div style="text-align:center;padding:16px"><div style="font-size:2.8rem">🏆</div><h3 style="color:#f3d266">نتيجتك: ${qScore} من ${aiQuestions.length}</h3><p style="font-size:.85rem;color:var(--muted);margin:8px 0">تم التصحيح الذاتي بواسطة مشكاة AI</p><button class="btn-main" onclick="navTo('viewHome')">العودة للرئيسية</button></div>`;return}
+  const item=aiQuestions[qIdx];let opts='';
+  item.opts.forEach((o,i)=>{opts+=`<button class="quiz-opt" onclick="checkAns(this,${i},${item.a})">${esc(o)}</button>`});
+  c.innerHTML=`<div style="font-size:.8rem;color:#f3d266;font-weight:800">سؤال ${qIdx+1} من ${aiQuestions.length}</div><h3 style="font-size:1.05rem;margin:8px 0">${esc(item.q)}</h3>${opts}<div id="aiExpBox" class="ai-explain hidden">🤖 <strong>توضيح المعلم الذكي:</strong> ${esc(item.exp)}</div>`;
 }
 
 function checkAns(btn,sel,ans){
   document.querySelectorAll('.quiz-opt').forEach(b=>b.disabled=true);
-  if(sel===ans){btn.classList.add('correct');qScore++}
-  else{btn.classList.add('wrong');document.querySelectorAll('.quiz-opt')[ans].classList.add('correct')}
+  if(sel===ans){btn.classList.add('correct');qScore++}else{btn.classList.add('wrong');document.querySelectorAll('.quiz-opt')[ans].classList.add('correct')}
   document.getElementById('aiExpBox').classList.remove('hidden');
   setTimeout(()=>{qIdx++;renderQuestion()},2600);
 }
@@ -435,19 +383,19 @@ function navTo(id){
   ['viewHome','viewSubjects','viewLessons','viewPlayer','viewQuiz','viewSaved','viewVip'].forEach(v=>document.getElementById(v).classList.add('hidden'));
   document.getElementById(id).classList.remove('hidden');
   ['tabHome','tabQuiz','tabSaved'].forEach(t=>document.getElementById(t).classList.remove('active'));
-  if(id==='viewHome') document.getElementById('tabHome').classList.add('active');
-  if(id==='viewQuiz') document.getElementById('tabQuiz').classList.add('active');
+  if(id==='viewHome')document.getElementById('tabHome').classList.add('active');
+  if(id==='viewQuiz')document.getElementById('tabQuiz').classList.add('active');
   if(id==='viewSaved'){document.getElementById('tabSaved').classList.add('active');renderSaved()}
 }
 
-function toggleTheme(){document.body.getAttribute('data-theme')==='dark'?document.body.removeAttribute('data-theme'):document.body.setAttribute('data-theme','dark')}
-function shareApp(){navigator.share?navigator.share({title:'منصة مشكاة التعليمية',text:'انضم لمنصة مشكاة التعليمية للدروس والحلول الوزارية:',url:window.location.href}):(navigator.clipboard.writeText(window.location.href),toast('تم نسخ رابط المنصة للمشاركة 🔗'))}
+function toggleTheme(){document.body.getAttribute('data-theme')==='light'?document.body.removeAttribute('data-theme'):document.body.setAttribute('data-theme','light')}
+function shareApp(){navigator.share?navigator.share({title:'منصة مشكاة التعليمية',text:'انضم لمنصة مشكاة التعليمية - نور المعرفة .. طريق النجاح:',url:window.location.href}):(navigator.clipboard.writeText(window.location.href),toast('تم نسخ رابط المنصة للمشاركة 🔗'))}
 function toast(m){const t=document.getElementById('toast');t.innerText=m;t.style.opacity='1';setTimeout(()=>t.style.opacity='0',2300)}
 
 document.addEventListener('visibilitychange',()=>{document.getElementById('privacyShield').style.display=document.hidden?'flex':'none'});
 window.addEventListener('keyup',e=>{if(e.key==='PrintScreen'){document.getElementById('privacyShield').style.display='flex';setTimeout(()=>document.getElementById('privacyShield').style.display='none',2000)}});
 if('serviceWorker' in navigator){navigator.serviceWorker.register('./sw.js').catch(()=>{})}
-if(appData.user) initSession();
+if(appData.user)initSession();
 </script>
 </body>
 </html>
