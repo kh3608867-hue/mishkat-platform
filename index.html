@@ -446,7 +446,7 @@
   const app = initializeApp(firebaseConfig);
   const db = getFirestore(app);
   window.db = db;
-  const ADMIN_SECRET_PASS = "mishkat2026"; 
+  const ADMIN_SECRET_PASS = "V9#mQ7@zL2!xR8$wK5^pT4"; 
   const adminPanel = document.getElementById("admin-panel");
   function openAdminAuth() { if (prompt("أدخل رمز الإدارة السري:") === ADMIN_SECRET_PASS) adminPanel.style.display = "block"; }
   if (new URLSearchParams(window.location.search).get('admin') === 'true') openAdminAuth();
