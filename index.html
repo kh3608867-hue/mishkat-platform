@@ -376,6 +376,54 @@
       const view = n.getAttribute("data-view");
       if (view) n.onclick = () => showView(view);
     });
+    const adminCard = document.createElement("div");
+    adminCard.className = "card";
+    adminCard.style.display = "none";
+    adminCard.innerHTML =
+      '<h3 class="gold-text" style="font-size:15px;margin-bottom:8px;">توليد أكواد مدرس (12 رمزاً)</h3>' +
+      '<input type="text" id="genCourseId" class="input" placeholder="معرّف كورس المدرس (مثال: فيزياء-السادس-احمد)">' +
+      '<input type="number" id="genCount" class="input" min="1" max="100" value="10" placeholder="عدد الأكواد (1 إلى 100)">' +
+      '<button class="btn" id="genCodesBtn" style="width:100%;">توليد وحفظ الأكواد</button>' +
+      '<textarea id="genOutput" class="input" rows="5" readonly style="margin-top:10px;direction:ltr;display:none;"></textarea>';
+    document.getElementById("view-activate").appendChild(adminCard);
+
+    function randomCode12() {
+      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+      const bytes = new Uint8Array(12);
+      crypto.getRandomValues(bytes);
+      let out = "";
+      for (let i = 0; i < 12; i++) out += chars[bytes[i] % chars.length];
+      return out;
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      adminCard.style.display = user && user.uid === ADMIN_UID ? "block" : "none";
+    });
+
+    document.getElementById("genCodesBtn").onclick = async () => {
+      const courseId = document.getElementById("genCourseId").value.trim();
+      const count = Math.min(100, Math.max(1, parseInt(document.getElementById("genCount").value, 10) || 1));
+      const outBox = document.getElementById("genOutput");
+      if (!isAdmin || !courseId) {
+        alert("اكتب معرّف كورس المدرس أولاً.");
+        return;
+      }
+      const created = new Array();
+      try {
+        for (let i = 0; i < count; i++) {
+          const code = randomCode12();
+          await setDoc(doc(db, "codes", code), {
+            used: false,
+            course_id: courseId
+          });
+          created.push(code);
+        }
+        outBox.style.display = "block";
+        outBox.value = created.join("\n");
+      } catch (e) {
+        alert("تعذر التوليد: " + e.message);
+      }
+    };
 
     renderGrades("primary");
   </script>
