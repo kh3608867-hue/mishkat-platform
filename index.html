@@ -1,433 +1,510 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>منصة مشكاة التعليمية</title>
   <link rel="manifest" href="manifest.json">
   <style>
     :root {
       --bg-main: #050b18;
       --bg-card: #0c172e;
+      --bg-soft: #101e3b;
       --gold: #d4af37;
-      --gold-grad: linear-gradient(135deg, #bf953f, #fcf6ba, #b38728, #aa771c);
+      --gold-grad: linear-gradient(135deg, #f3d26b, #d4af37, #a67c00);
       --text: #ffffff;
       --muted: #94a3b8;
-      --border: rgba(212, 175, 55, 0.35);
+      --border: rgba(212, 175, 55, 0.45);
+      --ad-border: rgba(239, 68, 68, 0.35);
       --ok: #10b981;
       --err: #ef4444;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', Tahoma, sans-serif; }
-    body { background: var(--bg-main); color: var(--text); padding-bottom: 80px; }
-    .gold-text { background: var(--gold-grad); -webkit-background-clip: text; -webkit-text-fill-color: transparent; font-weight: 900; }
-    #auth-screen { position: fixed; inset: 0; background: #040914; z-index: 5000; display: flex; align-items: center; justify-content: center; padding: 16px; }
-    .box { background: var(--bg-card); border: 1.5px solid var(--gold); border-radius: 20px; padding: 20px; width: 100%; max-width: 410px; }
-    .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 14px 0; }
-    .tab { padding: 9px; border-radius: 10px; text-align: center; font-size: 13px; font-weight: 800; cursor: pointer; background: #050b18; color: var(--muted); border: 1px solid var(--border); }
-    .tab.active { background: var(--gold-grad); color: #050b18; border-color: transparent; }
-    .input { width: 100%; padding: 11px 13px; border-radius: 11px; border: 1px solid var(--border); background: #050b18; color: #fff; margin-bottom: 10px; font-size: 13px; }
-    .btn { background: var(--gold-grad); color: #050b18; border: none; padding: 10px 14px; border-radius: 11px; font-weight: 800; font-size: 13px; cursor: pointer; }
-    .btn-outline { background: transparent; color: var(--text); border: 1px solid var(--border); padding: 7px 12px; border-radius: 10px; font-size: 12px; cursor: pointer; }
-    header { padding: 14px 16px; border-bottom: 1px solid var(--border); background: #091326; display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-    .badge { font-size: 11px; font-weight: 800; padding: 3px 9px; border-radius: 14px; border: 1px solid var(--border); color: var(--gold); }
-    .container { max-width: 600px; margin: 0 auto; padding: 16px; }
-    .stages { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 12px 0 16px; }
-    .stage-btn { padding: 10px 6px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg-card); color: var(--text); font-weight: 700; font-size: 12px; cursor: pointer; }
-    .stage-btn.active { background: var(--gold-grad); color: #050b18; font-weight: 900; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-    .card { background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px; padding: 14px; margin-bottom: 10px; }
-    .grade-card { text-align: center; cursor: pointer; margin-bottom: 0; }
-    .row { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .view { display: none; }
-    .view.active { display: block; }
-    .msg { font-size: 12px; margin-top: 8px; min-height: 18px; }
-    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #091326; border-top: 1px solid var(--border); display: grid; grid-template-columns: repeat(3, 1fr); padding: 9px 4px; text-align: center; font-size: 12px; }
-    .nav div { cursor: pointer; color: var(--muted); font-weight: 700; }
-    .nav div.active { color: var(--gold); }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      background: var(--bg-main);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      min-height: 100vh;
+      padding: 14px 14px 86px;
+      user-select: none;
+    }
+    input, textarea { user-select: text; }
+    .hidden { display: none !important; }
+    .wrap { width: 100%; max-width: 440px; margin: 0 auto; }
+    .gold-text {
+      background: var(--gold-grad);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      font-weight: 800;
+    }
+    #auth-screen {
+      min-height: calc(100vh - 40px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .box {
+      width: 100%;
+      max-width: 420px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      padding: 28px 20px;
+      box-shadow: 0 18px 45px rgba(0, 0, 0, 0.5);
+    }
+    .logo {
+      width: 92px;
+      height: 92px;
+      object-fit: contain;
+      display: block;
+      margin: 0 auto 12px;
+      border-radius: 20px;
+    }
+    .subtitle {
+      font-size: 13px;
+      color: var(--muted);
+      text-align: center;
+      margin-top: 6px;
+      line-height: 1.6;
+    }
+    .code-input {
+      width: 100%;
+      margin-top: 20px;
+      padding: 15px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #071022;
+      color: var(--text);
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 3px;
+      text-align: center;
+      direction: ltr;
+      outline: none;
+    }
+    .input, textarea {
+      width: 100%;
+      padding: 12px;
+      margin-bottom: 10px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: #071022;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      font-family: inherit;
+    }
+    .btn {
+      width: 100%;
+      padding: 13px;
+      margin-top: 12px;
+      border: none;
+      border-radius: 14px;
+      background: var(--gold-grad);
+      color: #050b18;
+      font-size: 15px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+    .btn-outline {
+      width: 100%;
+      padding: 11px;
+      margin-top: 8px;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: transparent;
+      color: var(--gold);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    #authMsg { min-height: 20px; margin-top: 12px; font-size: 13px; text-align: center; color: var(--err); }
+    .ad-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 11px 14px;
+      border-radius: 14px;
+      border: 1px dashed var(--ad-border);
+      background: rgba(20, 12, 24, 0.75);
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+    .ad-remove { background: none; border: none; color: #f3d26b; font-weight: 800; font-size: 12px; cursor: pointer; white-space: nowrap; }
+    .vip-banner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 14px;
+      border-radius: 18px;
+      border: 1px solid var(--border);
+      background: linear-gradient(135deg, #1b2238, #0c172e);
+      margin-bottom: 20px;
+    }
+    .vip-title { color: #f3d26b; font-size: 15px; font-weight: 800; margin-bottom: 4px; }
+    .vip-desc { color: #cbd5e1; font-size: 12px; line-height: 1.55; }
+    .vip-btn { background: var(--gold-grad); color: #050b18; border: none; border-radius: 12px; padding: 10px 14px; font-size: 13px; font-weight: 800; white-space: nowrap; cursor: pointer; }
+    .stage-heading { font-size: 17px; font-weight: 800; margin-bottom: 12px; }
+    .stage-pills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
+    .pill { padding: 11px 6px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.16); background: var(--bg-card); color: #e2e8f0; font-size: 12px; font-weight: 700; text-align: center; cursor: pointer; }
+    .pill.active { background: var(--gold-grad); color: #050b18; border-color: transparent; font-weight: 800; }
+    .grades-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .grade-card { position: relative; background: linear-gradient(180deg, #111f3d, #0a1428); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 18px; padding: 24px 12px 18px; text-align: center; cursor: pointer; }
+    .grade-card.ministerial { border-color: var(--border); }
+    .min-badge { position: absolute; top: 10px; right: 10px; padding: 3px 8px; border-radius: 999px; border: 1px solid var(--border); background: rgba(212, 175, 55, 0.14); color: #f3d26b; font-size: 10px; font-weight: 700; }
+    .grade-icon { font-size: 38px; margin-bottom: 10px; display: block; }
+    .grade-name { font-size: 16px; font-weight: 800; }
+    .panel { background: var(--bg-card); border: 1px solid var(--border); border-radius: 18px; padding: 18px 16px; margin-top: 8px; }
+    .card-item { background: #071022; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 14px; padding: 13px; margin-top: 12px; font-size: 13px; line-height: 1.65; }
+    .opt-btn { width: 100%; text-align: right; padding: 10px 12px; margin-top: 8px; border-radius: 10px; border: 1px solid rgba(255, 255, 255, 0.14); background: var(--bg-card); color: var(--text); font-size: 14px; cursor: pointer; }
+    .ai-reply { margin-top: 10px; padding: 11px; border-radius: 12px; font-size: 13px; line-height: 1.7; background: rgba(16, 185, 129, 0.12); border: 1px solid rgba(16, 185, 129, 0.35); }
+    .ai-reply.wrong { background: rgba(239, 68, 68, 0.12); border-color: rgba(239, 68, 68, 0.4); }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: #071022; border-top: 1px solid rgba(255, 255, 255, 0.1); display: grid; grid-template-columns: repeat(4, 1fr); padding: 9px 4px 11px; text-align: center; z-index: 30; }
+    .nav-item { color: var(--muted); font-size: 11px; font-weight: 700; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 4px; }
+    .nav-item span:first-child { font-size: 18px; }
+    .nav-item.active { color: #f3d26b; }
   </style>
 </head>
 <body>
-  <div id="auth-screen"><img src="icon-192.png" alt="شعار منصة مشكاة" style="width: 96px; height: 96px; object-fit: contain; display: block; margin: 0 auto 14px; border-radius: 20px;">
-
+  <div id="auth-screen">
     <div class="box">
-      <h2 class="gold-text" style="text-align:center;">منصة مشكاة التعليمية</h2>
-      <p style="font-size:12px;color:var(--muted);text-align:center;margin-top:4px;">دخول موثّق عبر Firebase Authentication</p>
-      <div class="tabs">
-        <div class="tab active" id="tabLogin">تسجيل الدخول</div>
-        <div class="tab" id="tabRegister">حساب جديد</div>
-      </div>
-      <input type="email" id="authEmail" class="input" placeholder="البريد الإلكتروني">
-      <input type="password" id="authPass" class="input" placeholder="كلمة المرور (6 أحرف فأكثر)">
-      <button class="btn" id="authSubmitBtn" style="width:100%;">دخول</button>
-      <div id="authMsg" class="msg"></div>
+      <img src="icon-192.png" alt="شعار منصة مشكاة" class="logo">
+      <h2 class="gold-text" style="text-align:center;font-size:23px;">منصة مشكاة التعليمية</h2>
+      <p class="subtitle">أدخل كود التفعيل المكوّن من 12 رقماً للدخول الآمن إلى صفك</p>
+      <input id="codeInput" class="code-input" type="text" inputmode="numeric" maxlength="12" placeholder="000000000000" autocomplete="off">
+      <button id="loginBtn" class="btn" type="button">تفعيل والدخول</button>
+      <div id="authMsg"></div>
     </div>
   </div>
 
-  <header>
-    <div>
-      <strong class="gold-text" style="font-size:17px;">مشكاة</strong>
-      <span id="roleBadge" class="badge">طالب</span>
-      <div id="userEmailLabel" style="font-size:11px;color:var(--muted);"></div>
+  <div id="app-screen" class="wrap hidden">
+    <div class="ad-bar" id="adBar">
+      <span>📣 مساحة إعلانية (تُزال تلقائياً في عضوية VIP)</span>
+      <button class="ad-remove" type="button" onclick="openTab('secVip')">إزالة 👑</button>
     </div>
-    <button class="btn-outline" id="logoutBtn">خروج</button>
-  </header>
-  <div class="container">
-    <div id="view-home" class="view active">
-      <h3 style="font-size:14px;">اختر المرحلة الدراسية:</h3>
-      <div class="stages">
-        <button class="stage-btn active" data-stage="primary">الابتدائية (1-6)</button>
-        <button class="stage-btn" data-stage="middle">المتوسطة (1-3)</button>
-        <button class="stage-btn" data-stage="prep">الإعدادية (4-6)</button>
+    <div class="vip-banner">
+      <div>
+        <div class="vip-title">ارتقِ إلى مشكاة VIP الملكية 👑</div>
+        <div class="vip-desc">بدون إعلانات • أوفلاين 3 أيام • أجوبة نموذجية • اختبارات وزارية ذكية</div>
       </div>
-      <div id="gradesContainer" class="grid"></div>
+      <button class="vip-btn" type="button" onclick="openTab('secVip')">ترقية الآن</button>
+    </div>
+    <div id="secGrades">
+      <h2 class="stage-heading">اختر مرحلتك الدراسية (المنهج العراقي الشامل):</h2>
+      <div class="stage-pills">
+        <div class="pill" data-stage="primary">الابتدائية (1-6)</div>
+        <div class="pill" data-stage="middle">المتوسطة (1-3)</div>
+        <div class="pill active" data-stage="prep">الإعدادية (4-6)</div>
+      </div>
+      <div id="gradesGrid" class="grades-grid"></div>
+      <div id="selectedGradeBox" class="card-item hidden"></div>
+    </div>
+    <div id="secAi" class="panel hidden">
+      <h3 class="gold-text" style="font-size:18px;">اختبارات AI والتصحيح الذكي</h3>
+      <div class="card-item">
+        <div id="qTitle" style="font-weight:800;font-size:15px;"></div>
+        <div id="qOptions"></div>
+        <textarea id="studentAnswer" rows="2" style="margin-top:10px;" placeholder="أو اكتب إجابتك بكلماتك ليصحّحها الذكاء الاصطناعي..."></textarea>
+        <button id="checkFreeBtn" class="btn" type="button">صحّح إجابتي</button>
+        <div id="aiFeedback"></div>
+        <button id="nextQBtn" class="btn-outline" type="button">السؤال التالي</button>
+      </div>
     </div>
 
-    <div id="view-subjects" class="view">
-      <button class="btn-outline" id="backHomeBtn" style="margin-bottom:10px;">رجوع للصفوف</button>
-      <h3 id="selectedGradeTitle" class="gold-text" style="margin-bottom:10px;"></h3>
-      <div id="subjectsList"></div>
-      <div id="lessonsBox" class="card" style="display:none;margin-top:12px;">
-        <strong id="lessonsTitle" class="gold-text" style="display:block;margin-bottom:8px;"></strong>
-        <div id="lessonsList"></div>
+    <div id="secOffline" class="panel hidden">
+      <h3 class="gold-text" style="font-size:18px;">وضع بدون نت (3 أيام) والملازم الذكية</h3>
+      <div id="offlineTimerBox" class="card-item">الأوفلاين غير مفعّل بعد.</div>
+      <button id="offlineBtn" class="btn" type="button">تفعيل الأوفلاين لمدة 3 أيام</button>
+      <div class="card-item">
+        <div style="font-weight:800;margin-bottom:8px;">إضافة ملزمة ذكية للحفظ أوفلاين</div>
+        <input id="noteSubject" class="input" type="text" placeholder="المادة (مثلاً: الرياضيات - السادس العلمي)">
+        <input id="noteTitle" class="input" type="text" placeholder="عنوان الملزمة أو الفصل">
+        <textarea id="noteContent" rows="3" placeholder="الصق ملخص الملزمة أو القوانين المهمة هنا..."></textarea>
+        <button id="addNoteBtn" class="btn" type="button">حفظ الملزمة</button>
       </div>
+      <div id="notesList"></div>
     </div>
 
-    <div id="view-activate" class="view">
-      <div class="card">
-        <h3 class="gold-text" style="font-size:16px;margin-bottom:6px;">تفعيل كود مادة</h3>
-        <p style="font-size:12px;color:var(--muted);margin-bottom:10px;">يتم التحقق من الكود على سيرفر Firestore وتفعيله مرة واحدة فقط لحسابك.</p>
-        <input type="text" id="codeInput" class="input" placeholder="مثال: MSH-29977">
-        <button class="btn" id="activateBtn" style="width:100%;">تفعيل الكود</button>
-        <div id="codeMsg" class="msg"></div>
-      </div>
-      <div class="card">
-        <strong style="font-size:13px;display:block;margin-bottom:6px;">المواد المفعّلة بحسابك:</strong>
-        <div id="enrolledList" style="font-size:12px;color:var(--muted);">لا توجد مواد مفعّلة بعد.</div>
-      </div>
+    <div id="secVip" class="panel hidden">
+      <h3 class="gold-text" style="font-size:18px;">حالة كود الطالب وعضوية VIP</h3>
+      <div id="accountBox" class="card-item"></div>
+      <button id="logoutBtn" class="btn-outline" type="button">تسجيل الخروج</button>
     </div>
   </div>
 
-  <nav class="nav">
-    <div class="active" data-view="home">الصفوف</div>
-    <div data-view="activate">تفعيل كود</div>
-    <div id="refreshBtn">تحديث الحساب</div>
-  </nav>
-  <script type="module">
-    const fontLink = document.createElement("link");
-    fontLink.rel = "stylesheet";
-    fontLink.href = "https:" + "//fonts." + "googleapis.com" + "/css2?family=Cairo:wght@400;700;800;900&display=swap";
-    document.head.appendChild(fontLink);
+  <div id="bottomNav" class="nav hidden">
+    <div class="nav-item active" data-target="secGrades"><span>🏛️</span><span>الصفوف</span></div>
+    <div class="nav-item" data-target="secAi"><span>🤖</span><span>اختبارات AI</span></div>
+    <div class="nav-item" data-target="secOffline"><span>📶</span><span>بدون نت</span></div>
+    <div class="nav-item" data-target="secVip"><span>👑</span><span>اشتراك VIP</span></div>
+  </div>
+  <script>
+    const THREE_DAYS_MS = 3 * 24 * 60 * 60 * 1000;
+    const SESSION_KEY = "mishkat_session_v2";
+    const DEVICE_KEY = "mishkat_device_id";
+    const LOCK_KEY = "mishkat_lock_until";
+    const FAILS_KEY = "mishkat_failed_tries";
+    const OFFLINE_KEY = "mishkat_offline_until";
+    const NOTES_KEY = "mishkat_smart_notes";
 
-    const CDN = "www." + "gstatic.com" + "/firebasejs/10.12.2/";
-    const [
-      { initializeApp },
-      {
-        getAuth,
-        onAuthStateChanged,
-        signInWithEmailAndPassword,
-        createUserWithEmailAndPassword,
-        signOut
-      },
-      {
-        getFirestore,
-        doc,
-        getDoc,
-        setDoc,
-        collection,
-        getDocs,
-        arrayUnion,
-        runTransaction
+    function getDeviceId() {
+      let id = localStorage.getItem(DEVICE_KEY);
+      if (!id) {
+        const bytes = new Uint8Array(12);
+        crypto.getRandomValues(bytes);
+        id = Array.from(bytes, (b) => b.toString(16).padStart(2, "0")).join("");
+        localStorage.setItem(DEVICE_KEY, id);
       }
-    ] = await Promise.all([
-      import("https:" + "//" + CDN + "firebase-app.js"),
-      import("https:" + "//" + CDN + "firebase-auth.js"),
-      import("https:" + "//" + CDN + "firebase-firestore.js")
-    ]);
-
-    const ADMIN_UID = "4i0GFV4QvtWoXreeo6UIR1gCBCi2";
-    const firebaseConfig = {
-      apiKey: "AIzaSyDPGQuEjxFZQCzOPzzlr0P2W7dOUz2n4vo",
-      authDomain: "mishkat-app-769d7." + "firebaseapp.com",
-      projectId: "mishkat-app-769d7",
-      storageBucket: "mishkat-app-769d7.firebasestorage.app",
-      messagingSenderId: "813307875465",
-      appId: "1:813307875465:web:3ef8f68d2bb21329f03658",
-      measurementId: "G-13ZN26CFPQ"
-    };
-
-    const app = initializeApp(firebaseConfig);
-    const auth = getAuth(app);
-    const db = getFirestore(app);
-    let mode = "login";
-    let enrolled = new Array();
-    let isAdmin = false;
-
-    const gradesData = {
-      primary: new Array(
-        { name: "الأول الابتدائي", branch: "primary" },
-        { name: "الثاني الابتدائي", branch: "primary" },
-        { name: "الثالث الابتدائي", branch: "primary" },
-        { name: "الرابع الابتدائي", branch: "primary" },
-        { name: "الخامس الابتدائي", branch: "primary" },
-        { name: "السادس الابتدائي", branch: "primary" }
-      ),
-      middle: new Array(
-        { name: "الأول المتوسط", branch: "middle" },
-        { name: "الثاني المتوسط", branch: "middle" },
-        { name: "الثالث المتوسط", branch: "middle" }
-      ),
-      prep: new Array(
-        { name: "الرابع العلمي", branch: "scientific" },
-        { name: "الرابع الأدبي", branch: "literary" },
-        { name: "الخامس العلمي", branch: "scientific" },
-        { name: "الخامس الأدبي", branch: "literary" },
-        { name: "السادس العلمي", branch: "scientific" },
-        { name: "السادس الأدبي", branch: "literary" }
-      )
-    };
-
-    const subjectsByBranch = {
-      primary: new Array("التربية الإسلامية", "القراءة العربية", "اللغة الإنكليزية", "الرياضيات", "العلوم", "الاجتماعيات"),
-      middle: new Array("التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "الفيزياء", "الكيمياء", "الأحياء", "الاجتماعيات"),
-      scientific: new Array("التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "الفيزياء", "الكيمياء", "الأحياء"),
-      literary: new Array("التربية الإسلامية", "اللغة العربية", "اللغة الإنكليزية", "الرياضيات", "التاريخ", "الجغرافية", "الاقتصاد")
-    };
-
-    function showView(name) {
-      document.querySelectorAll(".view").forEach((v) => v.classList.remove("active"));
-      document.getElementById("view-" + name).classList.add("active");
-      document.querySelectorAll(".nav div").forEach((n) => {
-        const view = n.getAttribute("data-view");
-        if (view) n.classList.toggle("active", view === name);
-      });
+      return id;
     }
 
-    function renderGrades(stage) {
-      const box = document.getElementById("gradesContainer");
-      box.innerHTML = "";
-      const list = gradesData.hasOwnProperty(stage) ? gradesData.primary : new Array();
-      const target = stage === "middle" ? gradesData.middle : (stage === "prep" ? gradesData.prep : list);
-      target.forEach((g) => {
-        const card = document.createElement("div");
-        card.className = "card grade-card";
-        card.textContent = g.name;
-        card.onclick = () => openGrade(g);
-        box.appendChild(card);
-      });
+    async function hashCode(code, salt) {
+      const data = new TextEncoder().encode(`${code}:${salt}:mishkat-v2`);
+      const digest = await crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(digest), (b) => b.toString(16).padStart(2, "0")).join("");
     }
-    async function openLessons(courseId, title) {
-      const box = document.getElementById("lessonsBox");
-      const list = document.getElementById("lessonsList");
-      document.getElementById("lessonsTitle").textContent = "دروس: " + title;
-      box.style.display = "block";
-      list.textContent = "جاري التحقق من الصلاحية...";
-      try {
-        const snap = await getDocs(collection(db, "courses", courseId, "lessons"));
-        list.innerHTML = "";
-        if (snap.empty) {
-          list.textContent = "لا توجد دروس مضافة حالياً.";
-          return;
+
+    function isValid12DigitCode(code) {
+      if (!/^\d{12}$/.test(code) || /^(\d)\1{11}$/.test(code)) return false;
+      let sum = 0;
+      for (let i = 0; i < 12; i++) {
+        let d = Number(code[11 - i]);
+        if (i % 2 === 1) {
+          d *= 2;
+          if (d > 9) d -= 9;
         }
-        snap.forEach((d) => {
-          const item = document.createElement("div");
-          item.className = "msg";
-          item.textContent = d.data().title || d.id;
-          list.appendChild(item);
-        });
-      } catch (e) {
-        list.textContent = "هذه المادة غير مفعّلة بحسابك. فعّل كودها من تبويب (تفعيل كود).";
+        sum += d;
       }
+      return sum % 10 === 0;
     }
-
-    function openGrade(grade) {
-      document.getElementById("selectedGradeTitle").textContent = grade.name;
-      document.getElementById("lessonsBox").style.display = "none";
-      const list = document.getElementById("subjectsList");
-      list.innerHTML = "";
-      const subs = grade.branch === "middle"
-        ? subjectsByBranch.middle
-        : (grade.branch === "scientific"
-          ? subjectsByBranch.scientific
-          : (grade.branch === "literary" ? subjectsByBranch.literary : subjectsByBranch.primary));
-      subs.forEach((sub) => {
-        const row = document.createElement("div");
-        row.className = "card row";
-        const label = document.createElement("strong");
-        label.textContent = sub;
-        const btn = document.createElement("button");
-        btn.className = "btn";
-        btn.textContent = "فتح الدروس";
-        const matched = enrolled.find((id) => id.includes(sub));
-        btn.onclick = () => {
-          if (matched || isAdmin) {
-            openLessons(matched || sub, sub);
-          } else {
-            showView("activate");
-          }
-        };
-        row.appendChild(label);
-        row.appendChild(btn);
-        list.appendChild(row);
-      });
-      showView("subjects");
-    }
-    async function loadUserDoc(user) {
-      isAdmin = user.uid === ADMIN_UID;
-      document.getElementById("roleBadge").textContent = isAdmin ? "أدمن" : "طالب";
-      document.getElementById("userEmailLabel").textContent = user.email || "";
-      const snap = await getDoc(doc(db, "users", user.uid));
-      const data = snap.exists() ? snap.data() : { enrolled_courses: new Array() };
-      enrolled = Array.isArray(data.enrolled_courses) ? data.enrolled_courses : new Array();
-      document.getElementById("enrolledList").textContent =
-        enrolled.length ? enrolled.join(" • ") : "لا توجد مواد مفعّلة بعد.";
-    }
-
-    onAuthStateChanged(auth, async (user) => {
-      if (!user) {
-        enrolled = new Array();
-        isAdmin = false;
-        document.getElementById("auth-screen").style.display = "flex";
-        return;
-      }
-      document.getElementById("auth-screen").style.display = "none";
-      await loadUserDoc(user);
+    const codeInput = document.getElementById("codeInput");
+    const authMsg = document.getElementById("authMsg");
+    codeInput.addEventListener("input", () => {
+      codeInput.value = codeInput.value.replace(/\D/g, "").slice(0, 12);
     });
 
-    document.getElementById("tabLogin").onclick = () => {
-      mode = "login";
-      document.getElementById("tabLogin").classList.add("active");
-      document.getElementById("tabRegister").classList.remove("active");
-      document.getElementById("authSubmitBtn").textContent = "دخول";
-    };
-
-    document.getElementById("tabRegister").onclick = () => {
-      mode = "register";
-      document.getElementById("tabRegister").classList.add("active");
-      document.getElementById("tabLogin").classList.remove("active");
-      document.getElementById("authSubmitBtn").textContent = "إنشاء حساب";
-    };
-
-    document.getElementById("authSubmitBtn").onclick = async () => {
-      const email = document.getElementById("authEmail").value.trim();
-      const pass = document.getElementById("authPass").value.trim();
-      const msg = document.getElementById("authMsg");
-      msg.textContent = "";
-      try {
-        if (mode === "register") {
-          const cred = await createUserWithEmailAndPassword(auth, email, pass);
-          await setDoc(doc(db, "users", cred.user.uid), { enrolled_courses: new Array() });
-        } else {
-          await signInWithEmailAndPassword(auth, email, pass);
-        }
-      } catch (e) {
-        msg.style.color = "var(--err)";
-        msg.textContent = "تعذر الدخول: " + e.message;
-      }
-    };
-    document.getElementById("activateBtn").onclick = async () => {
-      const user = auth.currentUser;
-      const msg = document.getElementById("codeMsg");
-      const code = document.getElementById("codeInput").value.trim().toUpperCase();
-      msg.textContent = "";
-      if (!user || !code) {
-        msg.style.color = "var(--err)";
-        msg.textContent = "أدخل كود التفعيل أولاً.";
+    document.getElementById("loginBtn").onclick = async () => {
+      const lockUntil = Number(localStorage.getItem(LOCK_KEY) || 0);
+      if (Date.now() < lockUntil) {
+        const mins = Math.ceil((lockUntil - Date.now()) / 60000);
+        authMsg.textContent = `تم إيقاف المحاولات مؤقتاً للحماية. حاول بعد ${mins} دقيقة.`;
         return;
       }
-      const codeRef = doc(db, "codes", code);
-      const userRef = doc(db, "users", user.uid);
-      try {
-        await runTransaction(db, async (tx) => {
-          const cSnap = await tx.get(codeRef);
-          if (!cSnap.exists()) throw new Error("الكود غير موجود.");
-          const cData = cSnap.data();
-          if (cData.used === true) throw new Error("هذا الكود مستخدم مسبقاً.");
-          tx.update(codeRef, {
-            used: true,
-            used_by: user.uid,
-            course_id: cData.course_id
-          });
-          tx.update(userRef, {
-            enrolled_courses: arrayUnion(cData.course_id),
-            last_code: code
-          });
-        });
-        await loadUserDoc(user);
-        msg.style.color = "var(--ok)";
-        msg.textContent = "تم تفعيل الكود وإضافة المادة لحسابك بنجاح.";
-      } catch (e) {
-        msg.style.color = "var(--err)";
-        msg.textContent = e.message;
+      const code = codeInput.value.trim();
+      if (!isValid12DigitCode(code)) {
+        const fails = Number(localStorage.getItem(FAILS_KEY) || 0) + 1;
+        if (fails >= 5) {
+          localStorage.setItem(LOCK_KEY, String(Date.now() + 15 * 60 * 1000));
+          localStorage.setItem(FAILS_KEY, "0");
+          authMsg.textContent = "تجاوزت 5 محاولات خاطئة. تم القفل لمدة 15 دقيقة.";
+        } else {
+          localStorage.setItem(FAILS_KEY, String(fails));
+          authMsg.textContent = `أدخل كود تفعيل صحيحاً مكوّناً من 12 رقماً (المحاولة ${fails}/5).`;
+        }
+        return;
       }
+      const deviceId = getDeviceId();
+      const digest = await hashCode(code, deviceId);
+      localStorage.setItem(FAILS_KEY, "0");
+      localStorage.setItem(SESSION_KEY, JSON.stringify({
+        hash: digest,
+        masked: `${code.slice(0, 3)}******${code.slice(-3)}`,
+        deviceId,
+        activatedAt: Date.now()
+      }));
+      authMsg.textContent = "";
+      codeInput.value = "";
+      enterApp();
     };
 
-    document.getElementById("logoutBtn").onclick = () => signOut(auth);
-    document.getElementById("backHomeBtn").onclick = () => showView("home");
-    document.getElementById("refreshBtn").onclick = () => {
-      if (auth.currentUser) loadUserDoc(auth.currentUser);
+    function enterApp() {
+      const raw = localStorage.getItem(SESSION_KEY);
+      if (!raw) return;
+      const session = JSON.parse(raw);
+      if (session.deviceId !== getDeviceId()) {
+        localStorage.removeItem(SESSION_KEY);
+        return;
+      }
+      document.getElementById("auth-screen").classList.add("hidden");
+      document.getElementById("app-screen").classList.remove("hidden");
+      document.getElementById("bottomNav").classList.remove("hidden");
+      document.getElementById("accountBox").innerHTML =
+        `الكود المفعّل: <strong dir="ltr">${session.masked}</strong><br>حالة الربط: مربوط بهذا الجهاز ومشفّر بـ SHA-256.`;
+      renderGrades("prep");
+      renderQuestion();
+      renderNotes();
+      updateOfflineUI();
+    }
+
+    document.getElementById("logoutBtn").onclick = () => {
+      localStorage.removeItem(SESSION_KEY);
+      document.getElementById("app-screen").classList.add("hidden");
+      document.getElementById("bottomNav").classList.add("hidden");
+      document.getElementById("auth-screen").classList.remove("hidden");
     };
-    document.querySelectorAll(".stage-btn").forEach((b) => {
-      b.onclick = () => {
-        document.querySelectorAll(".stage-btn").forEach((x) => x.classList.remove("active"));
-        b.classList.add("active");
-        renderGrades(b.getAttribute("data-stage"));
+
+    function openTab(targetId) {
+      ["secGrades", "secAi", "secOffline", "secVip"].forEach((id) => {
+        document.getElementById(id).classList.toggle("hidden", id !== targetId);
+      });
+      document.querySelectorAll(".nav-item").forEach((el) => {
+        el.classList.toggle("active", el.dataset.target === targetId);
+      });
+    }
+    document.querySelectorAll(".nav-item").forEach((el) => {
+      el.onclick = () => openTab(el.dataset.target);
+    });
+    const stages = {
+      prep: [
+        { name: "الرابع العلمي", icon: "🔬" },
+        { name: "الرابع الأدبي", icon: "⚖️" },
+        { name: "الخامس العلمي", icon: "🧬" },
+        { name: "الخامس الأدبي", icon: "📜" },
+        { name: "السادس العلمي", icon: "👑", min: true },
+        { name: "السادس الأدبي", icon: "🏛️", min: true }
+      ],
+      middle: [
+        { name: "الأول المتوسط", icon: "📘" },
+        { name: "الثاني المتوسط", icon: "📐" },
+        { name: "الثالث المتوسط", icon: "👑", min: true }
+      ],
+      primary: [
+        { name: "الأول الابتدائي", icon: "✏️" },
+        { name: "الثاني الابتدائي", icon: "📖" },
+        { name: "الثالث الابتدائي", icon: "🧮" },
+        { name: "الرابع الابتدائي", icon: "🌍" },
+        { name: "الخامس الابتدائي", icon: "🔬" },
+        { name: "السادس الابتدائي", icon: "👑", min: true }
+      ]
+    };
+
+    function renderGrades(stageKey) {
+      const grid = document.getElementById("gradesGrid");
+      grid.innerHTML = "";
+      stages[stageKey].forEach((g) => {
+        const card = document.createElement("div");
+        card.className = "grade-card" + (g.min ? " ministerial" : "");
+        card.innerHTML = `${g.min ? '<span class="min-badge">مرحلة وزارية</span>' : ""}<span class="grade-icon">${g.icon}</span><div class="grade-name">${g.name}</div>`;
+        card.onclick = () => {
+          const box = document.getElementById("selectedGradeBox");
+          box.classList.remove("hidden");
+          box.innerHTML = `تم اختيار <strong>${g.name}</strong>. يمكنك الآن الانتقال إلى <strong>اختبارات AI</strong> أو <strong>بدون نت</strong> لحفظ ملازم هذا الصف.`;
+        };
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".pill").forEach((p) => {
+      p.onclick = () => {
+        document.querySelectorAll(".pill").forEach((x) => x.classList.remove("active"));
+        p.classList.add("active");
+        renderGrades(p.dataset.stage);
       };
     });
-    document.querySelectorAll(".nav div").forEach((n) => {
-      const view = n.getAttribute("data-view");
-      if (view) n.onclick = () => showView(view);
-    });
-    const adminCard = document.createElement("div");
-    adminCard.className = "card";
-    adminCard.style.display = "none";
-    adminCard.innerHTML =
-      '<h3 class="gold-text" style="font-size:15px;margin-bottom:8px;">توليد أكواد مدرس (12 رمزاً)</h3>' +
-      '<input type="text" id="genCourseId" class="input" placeholder="معرّف كورس المدرس (مثال: فيزياء-السادس-احمد)">' +
-      '<input type="number" id="genCount" class="input" min="1" max="100" value="10" placeholder="عدد الأكواد (1 إلى 100)">' +
-      '<button class="btn" id="genCodesBtn" style="width:100%;">توليد وحفظ الأكواد</button>' +
-      '<textarea id="genOutput" class="input" rows="5" readonly style="margin-top:10px;direction:ltr;display:none;"></textarea>';
-    document.getElementById("view-activate").appendChild(adminCard);
-
-    function randomCode12() {
-      const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-      const bytes = new Uint8Array(12);
-      crypto.getRandomValues(bytes);
-      let out = "";
-      for (let i = 0; i < 12; i++) out += chars[bytes[i] % chars.length];
-      return out;
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    }
+    document.getElementById("offlineBtn").onclick = async () => {
+      localStorage.setItem(OFFLINE_KEY, String(Date.now() + THREE_DAYS_MS));
+      if ("caches" in window) {
+        const cache = await caches.open("mishkat-offline-v1");
+        await cache.addAll(["./", "./index.html", "./icon-192.png", "./manifest.json"]).catch(() => {});
+      }
+      updateOfflineUI();
+    };
+    function updateOfflineUI() {
+      const until = Number(localStorage.getItem(OFFLINE_KEY) || 0);
+      const rem = until - Date.now();
+      const box = document.getElementById("offlineTimerBox");
+      if (rem > 0) {
+        const h = Math.floor(rem / 3600000);
+        const m = Math.floor((rem % 3600000) / 60000);
+        box.innerHTML = `الأوفلاين مفعّل. الوقت المتبقي: <strong>${h} ساعة و ${m} دقيقة</strong>.`;
+      } else {
+        box.textContent = "الأوفلاين غير مفعّل حالياً. اضغط الزر أدناه لتفعيل 3 أيام (72 ساعة).";
+      }
     }
 
-    onAuthStateChanged(auth, (user) => {
-      adminCard.style.display = user && user.uid === ADMIN_UID ? "block" : "none";
-    });
-
-    document.getElementById("genCodesBtn").onclick = async () => {
-      const courseId = document.getElementById("genCourseId").value.trim();
-      const count = Math.min(100, Math.max(1, parseInt(document.getElementById("genCount").value, 10) || 1));
-      const outBox = document.getElementById("genOutput");
-      if (!isAdmin || !courseId) {
-        alert("اكتب معرّف كورس المدرس أولاً.");
+    const questions = [
+      { q: "ما مشتقة الدالة f(x) = x² بالنسبة إلى x؟", options: ["2x", "x", "x²"], answer: "2x", keys: ["2x", "اثنين"], explain: "نضرب بالأس (2) ونطرح من الأس واحداً فتصبح النتيجة 2x." },
+      { q: "ما وحدة قياس القوة في النظام الدولي (SI)؟", options: ["النيوتن", "الجول", "الواط"], answer: "النيوتن", keys: ["نيوتن", "newton"], explain: "وحدة القوة هي النيوتن (N)، بينما الجول للطاقة والواط للقدرة." }
+    ];
+    let qIdx = 0;
+    function showFeedback(ok, text, item) {
+      const box = document.getElementById("aiFeedback");
+      box.className = "ai-reply" + (ok ? "" : " wrong");
+      box.innerHTML = ok
+        ? `<strong>إجابة صحيحة!</strong> (${text})<br>${item.explain}`
+        : `<strong>إجابتك غير دقيقة:</strong> "${text}"<br><strong>التصحيح:</strong> ${item.answer}<br>${item.explain}`;
+    }
+    function renderQuestion() {
+      const item = questions[qIdx];
+      document.getElementById("qTitle").textContent = item.q;
+      document.getElementById("aiFeedback").innerHTML = "";
+      document.getElementById("aiFeedback").className = "";
+      const opts = document.getElementById("qOptions");
+      opts.innerHTML = "";
+      item.options.forEach((o) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "opt-btn";
+        b.textContent = o;
+        b.onclick = () => showFeedback(o === item.answer, o, item);
+        opts.appendChild(b);
+      });
+    }
+    document.getElementById("checkFreeBtn").onclick = () => {
+      const txt = document.getElementById("studentAnswer").value.trim();
+      if (!txt) return;
+      const item = questions[qIdx];
+      showFeedback(item.keys.some((k) => txt.toLowerCase().includes(k)), txt, item);
+    };
+    document.getElementById("nextQBtn").onclick = () => {
+      qIdx = (qIdx + 1) % questions.length;
+      renderQuestion();
+    };
+    function getNotes() {
+      return JSON.parse(localStorage.getItem(NOTES_KEY) || "[]");
+    }
+    function escapeHtml(str) {
+      return str.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+    }
+    function renderNotes() {
+      const list = document.getElementById("notesList");
+      const notes = getNotes();
+      if (!notes.length) {
+        list.innerHTML = `<div class="card-item" style="color:var(--muted);">لا توجد ملازم محفوظة بعد.</div>`;
         return;
       }
-      const created = new Array();
-      try {
-        for (let i = 0; i < count; i++) {
-          const code = randomCode12();
-          await setDoc(doc(db, "codes", code), {
-            used: false,
-            course_id: courseId
-          });
-          created.push(code);
-        }
-        outBox.style.display = "block";
-        outBox.value = created.join("\n");
-      } catch (e) {
-        alert("تعذر التوليد: " + e.message);
-      }
+      list.innerHTML = notes.map((n, i) =>
+        `<div class="card-item"><div style="color:#f3d26b;font-size:11px;font-weight:700;">${escapeHtml(n.subject)}</div><div style="font-weight:800;margin:3px 0;">${escapeHtml(n.title)}</div><div style="color:var(--muted);">${escapeHtml(n.content)}</div><button class="btn-outline" style="padding:7px;" type="button" onclick="removeNote(${i})">حذف</button></div>`
+      ).join("");
+    }
+    window.removeNote = (i) => {
+      const notes = getNotes();
+      notes.splice(i, 1);
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      renderNotes();
+    };
+    document.getElementById("addNoteBtn").onclick = () => {
+      const subject = document.getElementById("noteSubject").value.trim();
+      const title = document.getElementById("noteTitle").value.trim();
+      const content = document.getElementById("noteContent").value.trim();
+      if (!subject || !title || !content) return;
+      const notes = getNotes();
+      notes.unshift({ subject, title, content });
+      localStorage.setItem(NOTES_KEY, JSON.stringify(notes));
+      document.getElementById("noteSubject").value = "";
+      document.getElementById("noteTitle").value = "";
+      document.getElementById("noteContent").value = "";
+      renderNotes();
     };
 
-    renderGrades("primary");
+    enterApp();
   </script>
 </body>
 </html>
