@@ -29,32 +29,19 @@ window.openLectures = async (gradeName, subjectName) => {
   box.innerHTML = `<div style="color:#f5d87e;font-weight:800;">جاري تحميل محاضرات ${subjectName}...</div>`;
 
   try {
-    const q = query(
-      collection(db, "lectures"),
-          where("grade", "==", gradeName)
-
-    );
-    const snap = await getDocs(q);
-    if (snap.empty) {
-      box.innerHTML =
-        `<div style="color:#f5d87e;font-weight:800;margin-bottom:6px;">محاضرات ${subjectName} (${gradeName})</div>` +
-        `<div style="color:#cbd5e1;font-size:13px;">لا توجد محاضرات مضافة بعد في Firestore لهذه المادة.</div>`;
-      return;
-    }
+      const snap = await getDocs(collection(db, "lectures"));
     const items = [];
-        snap.forEach((d) => {
+    snap.forEach((d) => {
       const data = d.data();
-      if (data.subject === subjectName) items.push(data);
+      if ((data.grade || "").trim() === gradeName.trim() && (data.subject || "").trim() === subjectName.trim()) {
+        items.push(data);
+      }
     });
+    box.innerHTML = `<div style="color:#f5d87e;font-weight:800;margin-bottom:8px;">محاضرات ${subjectName} (${gradeName})</div>` +
+      (items.length
+        ? items.map((l) => `<div style="display:flex;align-items:center;justify-content:space-between;padding:10px;margin-top:8px;border-radius:12px;background:#0c172e;border:1px solid rgba(235,198,99,0.22);"><span style="font-weight:700;font-size:13px;">🎬 ${(l.title || "محاضرة").trim()}</span><a class="pill" style="padding:6px 10px;text-decoration:none;" href="${(l.url || "").trim()}" target="_blank" rel="noopener">مشاهدة</a></div>`).join("")
+        : `<div style="color:#cbd5e1;font-size:13px;">لا توجد محاضرات مضافة بعد.</div>`);
 
-    box.innerHTML =
-      `<div style="color:#f5d87e;font-weight:800;margin-bottom:10px;">محاضرات ${subjectName} (${gradeName})</div>` +
-      items.map((lec) =>
-        `<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px;margin-top:8px;border-radius:12px;background:#0c172e;border:1px solid rgba(235,198,99,0.22);">` +
-        `<span style="font-weight:700;font-size:13px;">🎬 ${lec.title || "محاضرة"}</span>` +
-        `<a class="pill" style="padding:6px 10px;text-decoration:none;" href="${lec.url}" target="_blank" rel="noopener">مشاهدة</a>` +
-        `</div>`
-      ).join("");
   } catch (err) {
         box.innerHTML = `<div style="color:#f87171;font-size:13px;direction:ltr;text-align:left;">${err.code || "err"}: ${err.message || err}</div>`;
 
