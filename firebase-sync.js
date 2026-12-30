@@ -31,8 +31,8 @@ window.openLectures = async (gradeName, subjectName) => {
   try {
     const q = query(
       collection(db, "lectures"),
-      where("grade", "==", gradeName),
-      where("subject", "==", subjectName)
+          where("grade", "==", gradeName)
+
     );
     const snap = await getDocs(q);
     if (snap.empty) {
@@ -42,7 +42,11 @@ window.openLectures = async (gradeName, subjectName) => {
       return;
     }
     const items = [];
-    snap.forEach((d) => items.push(d.data()));
+        snap.forEach((d) => {
+      const data = d.data();
+      if (data.subject === subjectName) items.push(data);
+    });
+
     box.innerHTML =
       `<div style="color:#f5d87e;font-weight:800;margin-bottom:10px;">محاضرات ${subjectName} (${gradeName})</div>` +
       items.map((lec) =>
