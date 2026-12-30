@@ -56,7 +56,8 @@ window.openLectures = async (gradeName, subjectName) => {
         `</div>`
       ).join("");
   } catch (err) {
-    box.innerHTML = `<div style="color:#f87171;font-size:13px;">تعذّر الاتصال بـ Firestore (تحقق من النت أو قواعد القراءة).</div>`;
+        box.innerHTML = `<div style="color:#f87171;font-size:13px;direction:ltr;text-align:left;">${err.code || "err"}: ${err.message || err}</div>`;
+
   }
 };
 
