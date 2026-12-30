@@ -1,4 +1,4 @@
-import { initializeApp } from "https://gstatic.com";
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import {
   getFirestore,
   collection,
@@ -8,11 +8,11 @@ import {
   doc,
   getDoc,
   updateDoc
-} from "https://gstatic.com";
+} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
 
 const firebaseConfig = {
   apiKey: "AIzaSyDPGQuEjxFZQCzOPzzlr0P2W7dOUz2n4vo",
-  authDomain: "https://firebaseapp.com",
+  authDomain: "mishkat-app-769d7.firebaseapp.com",
   projectId: "mishkat-app-769d7",
   storageBucket: "mishkat-app-769d7.firebasestorage.app",
   messagingSenderId: "813307875465",
