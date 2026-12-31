@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>لوحة إدارة مشكاة</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="in-app">
+  <main class="app-wrap">
+    <h1 class="auth-title" style="text-align:center;">لوحة إدارة مشكاة 👑</h1>
+
+    <section id="adminLoginBox" class="inner-panel">
+      <input type="email" id="admEmail" class="field" placeholder="بريد الأدمن">
+      <input type="password" id="admPass" class="field" placeholder="كلمة المرور">
+      <button type="button" id="admLoginBtn" class="submit-btn">دخول الإدارة</button>
+      <div id="admLoginMsg" class="msg"></div>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="inner-panel" style="margin-bottom:14px;">
+        <h2 style="color:#f5d87e;font-size:17px;">توليد كود تفعيل (12 رقماً)</h2>
+        <button type="button" id="genCodeBtn" class="submit-btn">توليد وحفظ كود جديد</button>
+        <div id="genCodeOut" class="inner-box hidden" style="text-align:center;direction:ltr;font-size:18px;font-weight:900;color:#34d399;"></div>
+      </div>
+
+      <div class="inner-panel" style="margin-bottom:14px;">
+        <h2 style="color:#f5d87e;font-size:17px;margin-bottom:10px;">إضافة محاضرة جديدة</h2>
+        <input type="text" id="lecGrade" class="field" value="السادس العلمي" placeholder="الصف">
+        <input type="text" id="lecSubject" class="field" value="الفيزياء" placeholder="المادة">
+        <input type="text" id="lecTitle" class="field" placeholder="عنوان المحاضرة">
+        <input type="url" id="lecUrl" class="field" placeholder="رابط الفيديو">
+        <button type="button" id="addLecBtn" class="submit-btn">حفظ المحاضرة</button>
+        <div id="addLecMsg" class="msg"></div>
+      </div>
+
+      <button type="button" id="admLogoutBtn" class="pill" style="width:100%;padding:13px;">تسجيل خروج الأدمن</button>
+    </section>
+  </main>
+   <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+    import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+    import { getFirestore, doc, setDoc, collection, addDoc } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyDPGQuEjxFZQCzOPzzlr0P2W7dOUz2n4vo",
+      authDomain: "mishkat-app-769d7.firebaseapp.com",
+      projectId: "mishkat-app-769d7",
+      storageBucket: "mishkat-app-769d7.firebasestorage.app",
+      messagingSenderId: "813307875465",
+      appId: "1:813307875465:web:3ef8f68d2bb21329f03658"
+    });
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    function makeValid12Code() {
+      const base = Array.from({ length: 11 }, () => Math.floor(Math.random() * 10));
+      let sum = 0;
+      for (let i = 0; i < 11; i++) {
+        let d = base[10 - i];
+        if (i % 2 === 0) {
+          d *= 2;
+          if (d > 9) d -= 9;
+        }
+        sum += d;
+      }
+      return base.join("") + String((10 - (sum % 10)) % 10);
+    }
+
+    onAuthStateChanged(auth, (user) => {
+      document.getElementById("adminLoginBox").classList.toggle("hidden", !!user);
+      document.getElementById("adminPanel").classList.toggle("hidden", !user);
+    });
+
+    document.getElementById("admLoginBtn").onclick = async () => {
+      const msg = document.getElementById("admLoginMsg");
+      msg.textContent = "جاري الدخول...";
+      try {
+        await signInWithEmailAndPassword(auth, document.getElementById("admEmail").value.trim(), document.getElementById("admPass").value);
+        msg.textContent = "";
+      } catch (e) {
+        msg.textContent = e.code || "تأكد من البريد وكلمة المرور.";
+      }
+    };
+
+    document.getElementById("admLogoutBtn").onclick = () => signOut(auth);
+
+    document.getElementById("genCodeBtn").onclick = async () => {
+      const out = document.getElementById("genCodeOut");
+      const code = makeValid12Code();
+      out.classList.remove("hidden");
+      try {
+        await setDoc(doc(db, "activationCodes", code), { used: false, deviceId: "" });
+        out.textContent = code;
+      } catch (e) {
+        out.textContent = e.code || "permission-denied";
+      }
+    };
+
+    document.getElementById("addLecBtn").onclick = async () => {
+      const msg = document.getElementById("addLecMsg");
+      const grade = document.getElementById("lecGrade").value.trim();
+      const subject = document.getElementById("lecSubject").value.trim();
+      const title = document.getElementById("lecTitle").value.trim();
+      const url = document.getElementById("lecUrl").value.trim();
+      if (!grade || !subject || !title || !url) { msg.textContent = "املأ جميع الحقول أولاً."; return; }
+      try {
+        await addDoc(collection(db, "lectures"), { grade, subject, title, url });
+        document.getElementById("lecTitle").value = "";
+        document.getElementById("lecUrl").value = "";
+        msg.style.color = "#34d399";
+        msg.textContent = "تم حفظ المحاضرة بنجاح.";
+      } catch (e) {
+        msg.style.color = "#f87171";
+        msg.textContent = e.code || "permission-denied";
+      }
+    };
+  </script>
+</body>
+</html>
